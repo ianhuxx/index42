@@ -79,6 +79,8 @@ const read=v=>run('('+v+')');
  const zip=await IXFiles.bundle(read('docData'),null,read('terms+buildNote()'),read('saveState(state,2)'));
  if(process.env.SAMPLE_KIT)fs.writeFileSync(process.env.SAMPLE_KIT,zip);
  click('close');click('page:library');
+ assert.match(read('fields(false)'),/<select id="depth"[^>]*><option value="all" selected>/);
+ click('clear');assert.match(read('fields(false)'),/<option value="all" selected>All heights/);
  assert.equal(read('byID.size'),253);assert.equal(IXData.nested.length,17);
  assert.equal(IXData.cat.length,253);assert.equal(new Set(IXData.cat.map(i=>i.id)).size,253);
  assert(IXData.cat.every(x=>x.grams>0&&x.seconds>0&&x.stl.length===x.qty.length));
@@ -87,6 +89,8 @@ const read=v=>run('('+v+')');
  click('section:base');click('block:W64');click('close');click('section:test');click('block:00_Fit');click('close');
  click('page:guide');click('page:build');click('lang');assert(els.view.last.rows.length===3);
  for(const kind of ['explode','open','top','closed'])click('view:'+kind);
+ location.hash='#seven';run('navigate()');assert.equal(read('bill(state).plates'),4);
+ location.hash='#fit';run('navigate()');assert(els.sheet.innerHTML.includes('00_Fit.3mf'));click('close');
  let bytes=0;const used=new Set();
  const dests=new Map();
  for(const s of [...Object.keys(IXData.base),...IXData.cat,...IXData.nested]){

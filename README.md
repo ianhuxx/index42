@@ -1,6 +1,6 @@
 # INDEX 42
 
-[**Build your stack · 打开搭配器**](https://ianhuxx.github.io/index42/)　 ·　 [中文使用说明](#快速上手)　 ·　 [Personal use terms](LICENSE.md)
+[**Build your stack · 打开搭配器**](https://ianhuxx.github.io/index42/)　 ·　 [Seven cups · 七盒入门款](https://ianhuxx.github.io/index42/#seven)　 ·　 [Fit test · 接口试片](https://ianhuxx.github.io/index42/#fit)　 ·　 [中文使用说明](#快速上手)　 ·　 [Personal use terms](LICENSE.md)
 
 Stackable desktop storage with a quarter-turn dial, interchangeable drawers and removable dividers. Choose a stack, open a drawer in the preview and arrange the inside before downloading the parts. The selector runs locally in English or Simplified Chinese.
 

@@ -24,7 +24,7 @@ const ico=(name,n=18)=>`<svg viewBox="0 0 24 24" width="${n}" height="${n}" aria
 const btn=(act,text,cls='',extra='')=>`<button class="${cls}" data-act="${act}" ${extra}>${text}</button>`;
 const ib=(act,ic,title,extra='')=>btn(act,ico(ic),'ico',`title="${safe(title)}" aria-label="${safe(title)}" ${extra}`);
 const op=(id,name,v)=>`<option value="${safe(id)}" ${v===id?'selected':''}>${safe(name)}</option>`;
-const selector=(id,label,values,val,cl='')=>`<select id="${id}" aria-label="${safe(label)}" class="${cl}">${Object.entries(values).map(([k,n])=>op(k,n,String(val))).join('')}</select>`;
+const selector=(id,label,values,val,cl='')=>`<select id="${id}" aria-label="${safe(label)}" class="${cl}">${Object.entries(values).sort(([a],[b])=>Number(b==='all')-Number(a==='all')).map(([k,n])=>op(k,n,String(val??'all'))).join('')}</select>`;
 const seg=(act,id,text,cur)=>btn(`${act}:${id}`,text,'',`aria-pressed="${id===cur}"`);
 const tones=['#ebe8de','#484a49','#95a493','#cd6445'];
 const layerIDs=['W44','W64','W88','S44','S64','W_Chest','S_Chest'];
@@ -80,7 +80,7 @@ function restore(raw){
 }
 let state=preset('studio'),page='build',historyList=[],picked=2,side=0,view='open',angle=0,zoom=false,filter={},paper='',draft,docData,noticeID,opening,downloadBusy=false;
 function fromUrl(){
-  try{if(location.hash.startsWith('#build='))state=restore(atob(location.hash.slice(7)));else if(localStorage.ixState)state=restore(localStorage.ixState)}catch{state=preset('studio')}
+  try{if(location.hash==='#seven')state=preset('cupset');else if(location.hash.startsWith('#build='))state=restore(atob(location.hash.slice(7)));else if(localStorage.ixState)state=restore(localStorage.ixState)}catch{state=preset('studio')}
   picked=state.rows.length-1;
 }
 function saveState(s,space){return JSON.stringify(s,(key,value)=>value?.cups?{cups:value.cups}:value,space)}
@@ -453,5 +453,9 @@ $('sheet').addEventListener('click',e=>{
  const r=e.target.getBoundingClientRect();
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeModal();
 });
-window.addEventListener('hashchange',()=>{fromUrl();side=0;go('build')});
-fromUrl();go('build');
+function navigate(){
+ fromUrl();side=0;historyList=[];go('build');
+ if(location.hash==='#fit')showKit('00_Fit');
+}
+window.addEventListener('hashchange',navigate);
+navigate();

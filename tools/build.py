@@ -100,8 +100,8 @@ if args.offline:
     bundled['retrofit']=base64.b64encode((ROOT/rp).read_bytes()).decode()
     html=html.replace('</head>','<script>window.IXOffline='+compact(bundled)+'</script></head>')
     for css in ['font.css','style.css']:html=html.replace(f'<link rel="stylesheet" href="{css}">','<style>'+(ROOT/css).read_text()+'</style>')
-    for name in re.findall(r'<script src="([\w.-]+)"></script>',html):
-        html=html.replace(f'<script src="{name}"></script>','<script>'+(ROOT/name).read_text().replace('</script','<\\/script')+'</script>')
+    for name in re.findall(r'<script src="([\w.=?-]+)"></script>',html):
+        html=html.replace(f'<script src="{name}"></script>','<script>'+(ROOT/name.split('?')[0]).read_text().replace('</script','<\\/script')+'</script>')
     media={'docs/'+p.name:'data:image/png;base64,'+base64.b64encode(p.read_bytes()).decode() for p in (ROOT/'docs').glob('*.png')}
     html=html.replace('<script>window.IXOffline=', '<script>window.IXMedia='+compact(media)+';window.IXOffline=')
     html=html.replace('</body>','<!-- Figtree font\n'+(ROOT/'OFL.txt').read_text()+'-->\n</body>')
