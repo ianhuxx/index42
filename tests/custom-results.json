@@ -1,0 +1,105 @@
+{
+  "note": "Nine representative custom inserts only. Generated 3MFs use the plain core mesh. A1 0.4 mm, textured PEI, Generic PETG, 0.20 mm, 3 walls, 15% gyroid, no supports or brim. Slicer estimates only.",
+  "qa": {
+    "plates": 9,
+    "items": 9,
+    "unique_oriented_meshes": 9,
+    "min_margin_mm": 29.5,
+    "max_z_mm": 74.0,
+    "min_plan_gap_mm": null,
+    "errors": 0,
+    "review": 0
+  },
+  "slices": {
+    "S44": {
+      "id": 1,
+      "time_s": 13172,
+      "grams": 88.8,
+      "warning": "",
+      "layers": 150,
+      "triangles": 780,
+      "support_s": 0,
+      "bridge_s": 0
+    },
+    "S64": {
+      "id": 1,
+      "time_s": 12668,
+      "grams": 94.11,
+      "warning": "",
+      "layers": 250,
+      "triangles": 396,
+      "support_s": 0,
+      "bridge_s": 3.5
+    },
+    "S_Chest": {
+      "id": 1,
+      "time_s": 21209,
+      "grams": 145.06,
+      "warning": "",
+      "layers": 280,
+      "triangles": 684,
+      "support_s": 0,
+      "bridge_s": 0
+    },
+    "S_Tray": {
+      "id": 1,
+      "time_s": 5663,
+      "grams": 43.19,
+      "warning": "",
+      "layers": 50,
+      "triangles": 364,
+      "support_s": 0,
+      "bridge_s": 0
+    },
+    "W44": {
+      "id": 1,
+      "time_s": 16138,
+      "grams": 130.42,
+      "warning": "",
+      "layers": 150,
+      "triangles": 428,
+      "support_s": 0,
+      "bridge_s": 33.3
+    },
+    "W64": {
+      "id": 1,
+      "time_s": 21204,
+      "grams": 169.46,
+      "warning": "",
+      "layers": 250,
+      "triangles": 428,
+      "support_s": 0,
+      "bridge_s": 9.0
+    },
+    "W88": {
+      "id": 1,
+      "time_s": 83040,
+      "grams": 511.23,
+      "warning": "",
+      "layers": 370,
+      "triangles": 2572,
+      "support_s": 0,
+      "bridge_s": 0
+    },
+    "W_Chest": {
+      "id": 1,
+      "time_s": 16658,
+      "grams": 142.47,
+      "warning": "",
+      "layers": 280,
+      "triangles": 108,
+      "support_s": 0,
+      "bridge_s": 0
+    },
+    "W_Tray": {
+      "id": 1,
+      "time_s": 14423,
+      "grams": 108.66,
+      "warning": "",
+      "layers": 50,
+      "triangles": 1548,
+      "support_s": 0,
+      "bridge_s": 0
+    }
+  }
+}

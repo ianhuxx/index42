@@ -1,0 +1,74 @@
+{
+  "Cup_1x1_30": {
+    "grams": 10.21,
+    "seconds": 2660,
+    "triangles": 604,
+    "layers": 150,
+    "support_s": 0,
+    "sha256": "d97e8129f6405c6f7fea936b7b7a060d757b6a402ec98133d322e808b57d3b7b"
+  },
+  "Cup_1x2_30": {
+    "grams": 17.4,
+    "seconds": 3057,
+    "triangles": 604,
+    "layers": 150,
+    "support_s": 0,
+    "sha256": "ec17e09ab6ddbe5fa961caf7f97a208f049c88ceca9327f032f9831d5cae48a3"
+  },
+  "Cup_1x4_30": {
+    "grams": 31.78,
+    "seconds": 4401,
+    "triangles": 604,
+    "layers": 150,
+    "support_s": 0,
+    "sha256": "fe22dec81b2145ed5bc36ea4a5a7ace3a4ef5ccc76a18176c033df5271111115"
+  },
+  "Cup_2x2_30": {
+    "grams": 28.0,
+    "seconds": 3916,
+    "triangles": 604,
+    "layers": 150,
+    "support_s": 0,
+    "sha256": "5a9740575b00c94125481f07d162df63e969f5cdcc73683a6e54f2b04d5b835c"
+  },
+  "Cup_2x2_50": {
+    "grams": 38.4,
+    "seconds": 5310,
+    "triangles": 604,
+    "layers": 250,
+    "support_s": 0,
+    "sha256": "4ee34cda1f842c891f01495e201c650c9f7cb5875ad3787b259480ea4770ea45"
+  },
+  "Cup_2x4_30": {
+    "grams": 49.19,
+    "seconds": 6234,
+    "triangles": 604,
+    "layers": 150,
+    "support_s": 0,
+    "sha256": "a4b3fc2fbae99c9f188a03b365272ab1573990d8dacc7e6ac26c84c5d35685e2"
+  },
+  "Cup_2x4_50": {
+    "grams": 65.03,
+    "seconds": 8164,
+    "triangles": 604,
+    "layers": 250,
+    "support_s": 0,
+    "sha256": "5d7a26ebbfec7929fce5d8eca454a81ccb2ad64af0550a8005c0aaa95d4de74d"
+  },
+  "Cup_4x2_50": {
+    "grams": 65.03,
+    "seconds": 8351,
+    "triangles": 604,
+    "layers": 250,
+    "support_s": 0,
+    "sha256": "7316e19359a7af9d6fa7cc5be7d093a79333d798e95daca928bdda8a316dd499"
+  },
+  "Cup_Pencil": {
+    "grams": 25.25,
+    "seconds": 3720,
+    "triangles": 608,
+    "layers": 150,
+    "support_s": 0,
+    "sha256": "63f4588bbd9719814a35618c2521d071cefe1896f39ed6f135cf9beb8d535671"
+  }
+}

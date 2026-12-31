@@ -1,0 +1,14 @@
+.DS_Store
+.taste-skill/
+.impeccable/
+__pycache__/
+*.pyc
+base/A1/
+base/STL/
+inserts/stl/
+inserts/3mf/
+.local/
+*.tmp
+node_modules/
+singles/*.3mf
+INDEX42_Studio.html

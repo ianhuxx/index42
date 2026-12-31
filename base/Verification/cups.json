@@ -1,0 +1,114 @@
+[
+  {
+    "module": "W44",
+    "kit": "Mix",
+    "minimum_side_mm": 0.6,
+    "upper_clearance_to_rim_mm": 6.2,
+    "interference_mm3": 0.0
+  },
+  {
+    "module": "W64",
+    "kit": "Mix",
+    "minimum_side_mm": 0.6,
+    "upper_clearance_to_rim_mm": 26.2,
+    "interference_mm3": 0.0
+  },
+  {
+    "module": "W88",
+    "kit": "Mix",
+    "minimum_side_mm": 0.6,
+    "upper_clearance_to_rim_mm": 50.2,
+    "interference_mm3": 0.0
+  },
+  {
+    "module": "W44",
+    "kit": "Split",
+    "minimum_side_mm": 1.9,
+    "upper_clearance_to_rim_mm": 6.2,
+    "interference_mm3": 0.0
+  },
+  {
+    "module": "W64",
+    "kit": "Split",
+    "minimum_side_mm": 1.9,
+    "upper_clearance_to_rim_mm": 26.2,
+    "interference_mm3": 0.0
+  },
+  {
+    "module": "W88",
+    "kit": "Split",
+    "minimum_side_mm": 1.9,
+    "upper_clearance_to_rim_mm": 50.2,
+    "interference_mm3": 0.0
+  },
+  {
+    "module": "W64",
+    "kit": "Deep",
+    "minimum_side_mm": 1.9,
+    "upper_clearance_to_rim_mm": 6.2,
+    "interference_mm3": 0.0
+  },
+  {
+    "module": "W88",
+    "kit": "Deep",
+    "minimum_side_mm": 1.9,
+    "upper_clearance_to_rim_mm": 30.2,
+    "interference_mm3": 0.0
+  },
+  {
+    "module": "W64",
+    "kit": "Wide",
+    "minimum_side_mm": 1.9,
+    "upper_clearance_to_rim_mm": 6.2,
+    "interference_mm3": 0.0
+  },
+  {
+    "module": "W88",
+    "kit": "Wide",
+    "minimum_side_mm": 1.9,
+    "upper_clearance_to_rim_mm": 30.2,
+    "interference_mm3": 0.0
+  },
+  {
+    "module": "S44",
+    "kit": "Split_L",
+    "minimum_side_mm": 1.1,
+    "upper_clearance_to_rim_mm": 6.2,
+    "interference_mm3": 0.0
+  },
+  {
+    "module": "S64",
+    "kit": "Split_L",
+    "minimum_side_mm": 1.1,
+    "upper_clearance_to_rim_mm": 26.2,
+    "interference_mm3": 0.0
+  },
+  {
+    "module": "S44",
+    "kit": "Split_R",
+    "minimum_side_mm": 1.1,
+    "upper_clearance_to_rim_mm": 6.2,
+    "interference_mm3": 0.0
+  },
+  {
+    "module": "S64",
+    "kit": "Split_R",
+    "minimum_side_mm": 1.1,
+    "upper_clearance_to_rim_mm": 26.2,
+    "interference_mm3": 0.0
+  },
+  {
+    "module": "S64",
+    "kit": "Deep_L",
+    "minimum_side_mm": 1.1,
+    "upper_clearance_to_rim_mm": 6.2,
+    "interference_mm3": 0.0
+  },
+  {
+    "module": "S64",
+    "kit": "Deep_R",
+    "minimum_side_mm": 1.1,
+    "upper_clearance_to_rim_mm": 6.2,
+    "interference_mm3": 0.0
+  }
+]

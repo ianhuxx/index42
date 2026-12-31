@@ -1,0 +1,2145 @@
+{
+  "method": "INDEX 42 motion checks from the unsliced design.\nRun with python verify_motion.py /path/to/model/scripts -o motion.json\nNumerical overlap tolerance 1e-4 mm^3. Surfaces in contact are permitted.\nFree paths are sampled; a pass is not equivalent to a physical fit test.\n",
+  "source_sha256": {
+    "index42.py": "2b4684a6e50517b9469e8a93889843bc477d7f542a9c53b642722db4fee9fda8",
+    "plates.py": "1505a91ddc9a1d4a09cf851cb05034db951c4bb4dfc5e787c8dddea5b3517aed"
+  },
+  "errors": [],
+  "drawers": {
+    "W44": {
+      "height_mm": 44,
+      "axis_z_mm": 22.0,
+      "roof_joint": {
+        "name": "W44 + tray",
+        "seating_z_mm": {
+          "samples": 5,
+          "from_value": 3.0,
+          "to_value": 0.0,
+          "max_overlap_mm3": 0.0,
+          "worst_sample": 0.0
+        },
+        "key_insertion_y_mm": {
+          "samples": 11,
+          "from_value": 20,
+          "to_value": 0,
+          "max_overlap_mm3": 0.0,
+          "worst_sample": 20
+        },
+        "key_blocked_at_1mm_up_down_mm3": [
+          29.281,
+          29.032
+        ]
+      },
+      "face_dovetail_fit_z_mm": {
+        "samples": 23,
+        "from_value": 44,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 44
+      },
+      "shaft_into_face_y_mm": {
+        "samples": 21,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "dial_on_shaft_y_mm": {
+        "samples": 19,
+        "from_value": -18,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0
+      },
+      "fin_through_shaft_z_mm": {
+        "samples": 23,
+        "from_value": 22,
+        "to_value": 0,
+        "max_overlap_mm3": 3.1e-08,
+        "worst_sample": 0
+      },
+      "quarter_turn_deg": {
+        "samples": 181,
+        "from_value": -90,
+        "to_value": 90,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 90
+      },
+      "unlocked_draw_mm": {
+        "samples": 196,
+        "from_value": 0,
+        "to_value": 192,
+        "max_overlap_mm3": 2.1021e-05,
+        "worst_sample": 0
+      },
+      "unlocked_reverse_draw_mm": {
+        "samples": 65,
+        "from_value": 0,
+        "to_value": 192,
+        "max_overlap_mm3": 2.1021e-05,
+        "worst_sample": 0
+      },
+      "locked_draw_overlap_mm3": {
+        "0": 0.0,
+        "0.5": 0.0,
+        "0.9": 0.0,
+        "1.0": 0.0,
+        "1.1": 1.184017,
+        "1.25": 4.883789,
+        "1.5": 11.125846,
+        "2.0": 23.60996,
+        "3.0": 48.578188
+      }
+    },
+    "S44": {
+      "height_mm": 44,
+      "axis_z_mm": 22.0,
+      "roof_joint": {
+        "name": "S44 + tray",
+        "seating_z_mm": {
+          "samples": 5,
+          "from_value": 3.0,
+          "to_value": 0.0,
+          "max_overlap_mm3": 0.0,
+          "worst_sample": 0.0
+        },
+        "key_insertion_y_mm": {
+          "samples": 11,
+          "from_value": 20,
+          "to_value": 0,
+          "max_overlap_mm3": 0.0,
+          "worst_sample": 20
+        },
+        "key_blocked_at_1mm_up_down_mm3": [
+          29.281,
+          29.032
+        ]
+      },
+      "face_dovetail_fit_z_mm": {
+        "samples": 23,
+        "from_value": 44,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 44
+      },
+      "shaft_into_face_y_mm": {
+        "samples": 21,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "dial_on_shaft_y_mm": {
+        "samples": 19,
+        "from_value": -18,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0
+      },
+      "fin_through_shaft_z_mm": {
+        "samples": 23,
+        "from_value": 22,
+        "to_value": 0,
+        "max_overlap_mm3": 3.1e-08,
+        "worst_sample": 0
+      },
+      "quarter_turn_deg": {
+        "samples": 181,
+        "from_value": -90,
+        "to_value": 90,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 90
+      },
+      "unlocked_draw_mm": {
+        "samples": 196,
+        "from_value": 0,
+        "to_value": 192,
+        "max_overlap_mm3": 8.799e-06,
+        "worst_sample": 0
+      },
+      "unlocked_reverse_draw_mm": {
+        "samples": 65,
+        "from_value": 0,
+        "to_value": 192,
+        "max_overlap_mm3": 8.799e-06,
+        "worst_sample": 0
+      },
+      "locked_draw_overlap_mm3": {
+        "0": 0.0,
+        "0.5": 0.0,
+        "0.9": 0.0,
+        "1.0": 0.0,
+        "1.1": 1.184017,
+        "1.25": 4.883789,
+        "1.5": 11.125846,
+        "2.0": 23.60996,
+        "3.0": 48.578188
+      }
+    },
+    "W64": {
+      "height_mm": 64,
+      "axis_z_mm": 32.0,
+      "roof_joint": {
+        "name": "W64 + tray",
+        "seating_z_mm": {
+          "samples": 5,
+          "from_value": 3.0,
+          "to_value": 0.0,
+          "max_overlap_mm3": 0.0,
+          "worst_sample": 0.0
+        },
+        "key_insertion_y_mm": {
+          "samples": 11,
+          "from_value": 20,
+          "to_value": 0,
+          "max_overlap_mm3": 0.0,
+          "worst_sample": 20
+        },
+        "key_blocked_at_1mm_up_down_mm3": [
+          29.281,
+          29.032
+        ]
+      },
+      "face_dovetail_fit_z_mm": {
+        "samples": 33,
+        "from_value": 64,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 64
+      },
+      "shaft_into_face_y_mm": {
+        "samples": 21,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "dial_on_shaft_y_mm": {
+        "samples": 19,
+        "from_value": -18,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0
+      },
+      "fin_through_shaft_z_mm": {
+        "samples": 23,
+        "from_value": 22,
+        "to_value": 0,
+        "max_overlap_mm3": 3.1e-08,
+        "worst_sample": 0
+      },
+      "quarter_turn_deg": {
+        "samples": 181,
+        "from_value": -90,
+        "to_value": 90,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 90
+      },
+      "unlocked_draw_mm": {
+        "samples": 196,
+        "from_value": 0,
+        "to_value": 192,
+        "max_overlap_mm3": 3.2298e-05,
+        "worst_sample": 0
+      },
+      "unlocked_reverse_draw_mm": {
+        "samples": 65,
+        "from_value": 0,
+        "to_value": 192,
+        "max_overlap_mm3": 3.2298e-05,
+        "worst_sample": 0
+      },
+      "locked_draw_overlap_mm3": {
+        "0": 0.0,
+        "0.5": 0.0,
+        "0.9": 0.0,
+        "1.0": 0.0,
+        "1.1": 1.184017,
+        "1.25": 4.883789,
+        "1.5": 11.125846,
+        "2.0": 23.60996,
+        "3.0": 48.578188
+      }
+    },
+    "S64": {
+      "height_mm": 64,
+      "axis_z_mm": 29,
+      "roof_joint": {
+        "name": "S64 + tray",
+        "seating_z_mm": {
+          "samples": 5,
+          "from_value": 3.0,
+          "to_value": 0.0,
+          "max_overlap_mm3": 0.0,
+          "worst_sample": 0.0
+        },
+        "key_insertion_y_mm": {
+          "samples": 11,
+          "from_value": 20,
+          "to_value": 0,
+          "max_overlap_mm3": 0.0,
+          "worst_sample": 20
+        },
+        "key_blocked_at_1mm_up_down_mm3": [
+          29.281,
+          29.032
+        ]
+      },
+      "face_dovetail_fit_z_mm": {
+        "samples": 33,
+        "from_value": 64,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 64
+      },
+      "shaft_into_face_y_mm": {
+        "samples": 21,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "dial_on_shaft_y_mm": {
+        "samples": 19,
+        "from_value": -18,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0
+      },
+      "fin_through_shaft_z_mm": {
+        "samples": 23,
+        "from_value": 22,
+        "to_value": 0,
+        "max_overlap_mm3": 3.1e-08,
+        "worst_sample": 0
+      },
+      "quarter_turn_deg": {
+        "samples": 181,
+        "from_value": -90,
+        "to_value": 90,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 90
+      },
+      "unlocked_draw_mm": {
+        "samples": 196,
+        "from_value": 0,
+        "to_value": 192,
+        "max_overlap_mm3": 1.352e-05,
+        "worst_sample": 0
+      },
+      "unlocked_reverse_draw_mm": {
+        "samples": 65,
+        "from_value": 0,
+        "to_value": 192,
+        "max_overlap_mm3": 1.352e-05,
+        "worst_sample": 0
+      },
+      "locked_draw_overlap_mm3": {
+        "0": 0.0,
+        "0.5": 0.0,
+        "0.9": 0.0,
+        "1.0": 0.0,
+        "1.1": 1.184017,
+        "1.25": 4.883789,
+        "1.5": 11.125846,
+        "2.0": 23.60996,
+        "3.0": 48.578188
+      }
+    },
+    "W88": {
+      "height_mm": 88,
+      "axis_z_mm": 44.0,
+      "roof_joint": {
+        "name": "W88 + tray",
+        "seating_z_mm": {
+          "samples": 5,
+          "from_value": 3.0,
+          "to_value": 0.0,
+          "max_overlap_mm3": 0.0,
+          "worst_sample": 0.0
+        },
+        "key_insertion_y_mm": {
+          "samples": 11,
+          "from_value": 20,
+          "to_value": 0,
+          "max_overlap_mm3": 0.0,
+          "worst_sample": 20
+        },
+        "key_blocked_at_1mm_up_down_mm3": [
+          29.281,
+          29.032
+        ]
+      },
+      "face_dovetail_fit_z_mm": {
+        "samples": 45,
+        "from_value": 88,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 88
+      },
+      "shaft_into_face_y_mm": {
+        "samples": 21,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "dial_on_shaft_y_mm": {
+        "samples": 19,
+        "from_value": -18,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0
+      },
+      "fin_through_shaft_z_mm": {
+        "samples": 23,
+        "from_value": 22,
+        "to_value": 0,
+        "max_overlap_mm3": 3.1e-08,
+        "worst_sample": 0
+      },
+      "quarter_turn_deg": {
+        "samples": 181,
+        "from_value": -90,
+        "to_value": 90,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 90
+      },
+      "unlocked_draw_mm": {
+        "samples": 196,
+        "from_value": 0,
+        "to_value": 192,
+        "max_overlap_mm3": 4.583e-05,
+        "worst_sample": 0
+      },
+      "unlocked_reverse_draw_mm": {
+        "samples": 65,
+        "from_value": 0,
+        "to_value": 192,
+        "max_overlap_mm3": 4.583e-05,
+        "worst_sample": 0
+      },
+      "locked_draw_overlap_mm3": {
+        "0": 0.0,
+        "0.5": 0.0,
+        "0.9": 0.0,
+        "1.0": 0.0,
+        "1.1": 1.184017,
+        "1.25": 4.883789,
+        "1.5": 11.125846,
+        "2.0": 23.60996,
+        "3.0": 48.578188
+      }
+    },
+    "Mini": {
+      "height_mm": 44,
+      "axis_z_mm": 22.0,
+      "roof_joint": {
+        "name": "Mini + tray",
+        "seating_z_mm": {
+          "samples": 5,
+          "from_value": 3.0,
+          "to_value": 0.0,
+          "max_overlap_mm3": 0.0,
+          "worst_sample": 0.0
+        },
+        "key_insertion_y_mm": {
+          "samples": 11,
+          "from_value": 20,
+          "to_value": 0,
+          "max_overlap_mm3": 0.0,
+          "worst_sample": 20
+        },
+        "key_blocked_at_1mm_up_down_mm3": [
+          29.281,
+          29.032
+        ]
+      },
+      "face_dovetail_fit_z_mm": {
+        "samples": 23,
+        "from_value": 44,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 44
+      },
+      "shaft_into_face_y_mm": {
+        "samples": 21,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "dial_on_shaft_y_mm": {
+        "samples": 19,
+        "from_value": -18,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0
+      },
+      "fin_through_shaft_z_mm": {
+        "samples": 23,
+        "from_value": 22,
+        "to_value": 0,
+        "max_overlap_mm3": 3.1e-08,
+        "worst_sample": 0
+      },
+      "quarter_turn_deg": {
+        "samples": 181,
+        "from_value": -90,
+        "to_value": 90,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 90
+      },
+      "unlocked_draw_mm": {
+        "samples": 82,
+        "from_value": 0,
+        "to_value": 78,
+        "max_overlap_mm3": 8.799e-06,
+        "worst_sample": 0
+      },
+      "unlocked_reverse_draw_mm": {
+        "samples": 27,
+        "from_value": 0,
+        "to_value": 78,
+        "max_overlap_mm3": 8.799e-06,
+        "worst_sample": 0
+      },
+      "locked_draw_overlap_mm3": {
+        "0": 0.0,
+        "0.5": 0.0,
+        "0.9": 0.0,
+        "1.0": 0.0,
+        "1.1": 1.184017,
+        "1.25": 4.883789,
+        "1.5": 11.125846,
+        "2.0": 23.60996,
+        "3.0": 48.578188
+      }
+    }
+  },
+  "joints": [
+    {
+      "name": "W44 > W44",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.281
+      ]
+    },
+    {
+      "name": "W44 > 2xS44",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.281
+      ]
+    },
+    {
+      "name": "W44 > W64",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.281
+      ]
+    },
+    {
+      "name": "W44 > 2xS64",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.281
+      ]
+    },
+    {
+      "name": "W44 > W88",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.281
+      ]
+    },
+    {
+      "name": "W44 > 2xS_Chest",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.032
+      ]
+    },
+    {
+      "name": "W44 > 2xS_Tray",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.032
+      ]
+    },
+    {
+      "name": "W44 > W_Chest",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.032
+      ]
+    },
+    {
+      "name": "W44 > W_Tray",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.032
+      ]
+    },
+    {
+      "name": "2xS44 > W44",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.281
+      ]
+    },
+    {
+      "name": "S44 > S44",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.281
+      ]
+    },
+    {
+      "name": "2xS44 > 2xS44",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        58.561,
+        58.561
+      ]
+    },
+    {
+      "name": "2xS44 > W64",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.281
+      ]
+    },
+    {
+      "name": "S44 > S64",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.281
+      ]
+    },
+    {
+      "name": "2xS44 > 2xS64",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        58.561,
+        58.561
+      ]
+    },
+    {
+      "name": "2xS44 > W88",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.281
+      ]
+    },
+    {
+      "name": "S44 > S_Chest",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.032
+      ]
+    },
+    {
+      "name": "2xS44 > 2xS_Chest",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        58.561,
+        58.063
+      ]
+    },
+    {
+      "name": "S44 > S_Tray",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.032
+      ]
+    },
+    {
+      "name": "2xS44 > 2xS_Tray",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        58.561,
+        58.063
+      ]
+    },
+    {
+      "name": "2xS44 > W_Chest",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.032
+      ]
+    },
+    {
+      "name": "2xS44 > W_Tray",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.032
+      ]
+    },
+    {
+      "name": "W64 > W44",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.281
+      ]
+    },
+    {
+      "name": "W64 > 2xS44",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.281
+      ]
+    },
+    {
+      "name": "W64 > W64",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.281
+      ]
+    },
+    {
+      "name": "W64 > 2xS64",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.281
+      ]
+    },
+    {
+      "name": "W64 > W88",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.281
+      ]
+    },
+    {
+      "name": "W64 > 2xS_Chest",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.032
+      ]
+    },
+    {
+      "name": "W64 > 2xS_Tray",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.032
+      ]
+    },
+    {
+      "name": "W64 > W_Chest",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.032
+      ]
+    },
+    {
+      "name": "W64 > W_Tray",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.032
+      ]
+    },
+    {
+      "name": "2xS64 > W44",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.281
+      ]
+    },
+    {
+      "name": "S64 > S44",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.281
+      ]
+    },
+    {
+      "name": "2xS64 > 2xS44",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        58.561,
+        58.561
+      ]
+    },
+    {
+      "name": "2xS64 > W64",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.281
+      ]
+    },
+    {
+      "name": "S64 > S64",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.281
+      ]
+    },
+    {
+      "name": "2xS64 > 2xS64",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        58.561,
+        58.561
+      ]
+    },
+    {
+      "name": "2xS64 > W88",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.281
+      ]
+    },
+    {
+      "name": "S64 > S_Chest",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.032
+      ]
+    },
+    {
+      "name": "2xS64 > 2xS_Chest",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        58.561,
+        58.063
+      ]
+    },
+    {
+      "name": "S64 > S_Tray",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.032
+      ]
+    },
+    {
+      "name": "2xS64 > 2xS_Tray",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        58.561,
+        58.063
+      ]
+    },
+    {
+      "name": "2xS64 > W_Chest",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.032
+      ]
+    },
+    {
+      "name": "2xS64 > W_Tray",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.032
+      ]
+    },
+    {
+      "name": "W88 > W44",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.281
+      ]
+    },
+    {
+      "name": "W88 > 2xS44",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.281
+      ]
+    },
+    {
+      "name": "W88 > W64",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.281
+      ]
+    },
+    {
+      "name": "W88 > 2xS64",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.281
+      ]
+    },
+    {
+      "name": "W88 > W88",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.281
+      ]
+    },
+    {
+      "name": "W88 > 2xS_Chest",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.032
+      ]
+    },
+    {
+      "name": "W88 > 2xS_Tray",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.032
+      ]
+    },
+    {
+      "name": "W88 > W_Chest",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.032
+      ]
+    },
+    {
+      "name": "W88 > W_Tray",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.281,
+        29.032
+      ]
+    },
+    {
+      "name": "2xS_Chest > W44",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.032,
+        29.281
+      ]
+    },
+    {
+      "name": "S_Chest > S44",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.032,
+        29.281
+      ]
+    },
+    {
+      "name": "2xS_Chest > 2xS44",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        58.063,
+        58.561
+      ]
+    },
+    {
+      "name": "2xS_Chest > W64",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.032,
+        29.281
+      ]
+    },
+    {
+      "name": "S_Chest > S64",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.032,
+        29.281
+      ]
+    },
+    {
+      "name": "2xS_Chest > 2xS64",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        58.063,
+        58.561
+      ]
+    },
+    {
+      "name": "2xS_Chest > W88",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.032,
+        29.281
+      ]
+    },
+    {
+      "name": "S_Chest > S_Chest",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.032,
+        29.032
+      ]
+    },
+    {
+      "name": "2xS_Chest > 2xS_Chest",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        58.063,
+        58.063
+      ]
+    },
+    {
+      "name": "S_Chest > S_Tray",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.032,
+        29.032
+      ]
+    },
+    {
+      "name": "2xS_Chest > 2xS_Tray",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        58.063,
+        58.063
+      ]
+    },
+    {
+      "name": "2xS_Chest > W_Chest",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.032,
+        29.032
+      ]
+    },
+    {
+      "name": "2xS_Chest > W_Tray",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.032,
+        29.032
+      ]
+    },
+    {
+      "name": "W_Chest > W44",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.032,
+        29.281
+      ]
+    },
+    {
+      "name": "W_Chest > 2xS44",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.032,
+        29.281
+      ]
+    },
+    {
+      "name": "W_Chest > W64",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.032,
+        29.281
+      ]
+    },
+    {
+      "name": "W_Chest > 2xS64",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.032,
+        29.281
+      ]
+    },
+    {
+      "name": "W_Chest > W88",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.032,
+        29.281
+      ]
+    },
+    {
+      "name": "W_Chest > 2xS_Chest",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.032,
+        29.032
+      ]
+    },
+    {
+      "name": "W_Chest > 2xS_Tray",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.032,
+        29.032
+      ]
+    },
+    {
+      "name": "W_Chest > W_Chest",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.032,
+        29.032
+      ]
+    },
+    {
+      "name": "W_Chest > W_Tray",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        29.032,
+        29.032
+      ]
+    }
+  ],
+  "measurements": 5700,
+  "coupon": {
+    "turn_deg": {
+      "samples": 181,
+      "from_value": -90,
+      "to_value": 90,
+      "max_overlap_mm3": 0.0,
+      "worst_sample": 90
+    },
+    "dovetail_mm": {
+      "samples": 23,
+      "from_value": 44,
+      "to_value": 0,
+      "max_overlap_mm3": 0.0,
+      "worst_sample": 0
+    },
+    "peg_mm": {
+      "samples": 5,
+      "from_value": 3,
+      "to_value": 0,
+      "max_overlap_mm3": 0.0,
+      "worst_sample": 0
+    },
+    "bridge": {
+      "name": "coupon key",
+      "seating_z_mm": {
+        "samples": 5,
+        "from_value": 3.0,
+        "to_value": 0.0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 0.0
+      },
+      "key_insertion_y_mm": {
+        "samples": 11,
+        "from_value": 20,
+        "to_value": 0,
+        "max_overlap_mm3": 0.0,
+        "worst_sample": 20
+      },
+      "key_blocked_at_1mm_up_down_mm3": [
+        14.64,
+        14.516
+      ]
+    },
+    "finplus_nominal_press_fit_mm3": 3.68668,
+    "finplus_note": "Oversize optional fin is an intentional interference variant, not used for free sweeps."
+  },
+  "ok": true
+}

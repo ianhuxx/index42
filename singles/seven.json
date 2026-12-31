@@ -1,0 +1,28 @@
+{
+  "03_Seven-Cups": {
+    "grams": 150.46,
+    "seconds": 18173,
+    "layers": 150,
+    "parts": 7,
+    "triangles": 4232,
+    "warnings": [],
+    "support_s": 0,
+    "min_gap_mm": 7.6,
+    "bed_margin_mm": 20.2,
+    "sha256": "f48965d6f5493c46e88ac7aaca7707662df926b034c809e1bfaa61ce5d325c5b",
+    "stl_max_delta_mm": 3.7304687481309884e-06
+  },
+  "04_Dividers": {
+    "grams": 76.56,
+    "seconds": 11188,
+    "layers": 114,
+    "parts": 5,
+    "triangles": 1948,
+    "warnings": [],
+    "support_s": 0,
+    "min_gap_mm": 11.0,
+    "bed_margin_mm": 46.5,
+    "sha256": "7a7de1e700dfdc960be2097ae69d91fc038c5388d08a3f601644d517a5a89f0b",
+    "stl_max_delta_mm": 3.5375976494833594e-06
+  }
+}
