@@ -1,0 +1,48 @@
+{
+  "summary": {
+    "two_case_rows": 81,
+    "three_case_rows": 64,
+    "foot_and_cap_interfaces": 100,
+    "rear_key_interfaces": 64,
+    "min_case_gap_mm": 0.6,
+    "min_peg_clearance_mm": 0.4,
+    "min_post_clearance_mm": 0.4,
+    "min_rear_key_clearance_mm": 0.18,
+    "min_estimated_contact_area_per_case_mm2": 83.51955,
+    "max_allowed_overlap_mm3": 1e-05,
+    "passed": true
+  },
+  "pair_options": [
+    "W44",
+    "S44",
+    "W64",
+    "S64",
+    "W88",
+    "S_Chest",
+    "S_Tray",
+    "W_Chest",
+    "W_Tray"
+  ],
+  "triple_options": [
+    "S44",
+    "W44",
+    "S_Chest",
+    "W_Chest"
+  ],
+  "sampled_vertical_offsets_mm": [
+    0,
+    0.25,
+    1.5,
+    2.5,
+    3.0
+  ],
+  "sampled_key_offsets_mm": [
+    0,
+    0.5,
+    4,
+    10,
+    18,
+    21
+  ],
+  "limits": "Digital nominal fit only. Contact surfaces use 0.001 mm penetration to estimate area. Printed strength and tolerance untested."
+}

@@ -47,6 +47,13 @@ def put(group,f):
 for n,x in base.items():
     put('a1','base/A1/'+n+'.3mf')
     for k in x['parts']:put('parts','base/STL/'+k+'.stl')
+for group in ['fronts','bridges']:
+    ext=data('extension/'+group+'/stats.json')
+    for n,x in ext.items():
+        assert n not in base
+        base[n]={k:x[k] for k in ['grams','seconds','parts']}
+        put(group,'base/A1/'+n+'.3mf')
+        for k in x['parts']:put(group+'-stl','base/STL/'+k+'.stl')
 cat=data('inserts/catalog.json')
 assert len({r['id'] for r in cat})==len(cat)
 for r in cat:
@@ -96,6 +103,7 @@ tmp.cleanup()
 print(len(base),'base plates',len(cat),'insert sets',len(assets),'files in',len(list(packs.glob('*.zip'))),'archives')
 if args.offline:
     html=(ROOT/'index.html').read_text()
+    html=html.replace('style.css?v=3','style.css')
     bundled={name:base64.b64encode((packs/name).read_bytes()).decode() for name in sorted({v[0] for v in assets.values()}-{'retrofit'})}
     bundled['retrofit']=base64.b64encode((ROOT/rp).read_bytes()).decode()
     html=html.replace('</head>','<script>window.IXOffline='+compact(bundled)+'</script></head>')

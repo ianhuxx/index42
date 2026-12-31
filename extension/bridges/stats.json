@@ -1,0 +1,170 @@
+{
+  "BridgePair": {
+    "grams": 2.91,
+    "seconds": 932,
+    "parts": {
+      "Bridge": 2
+    },
+    "layers": 25,
+    "triangles": 1592,
+    "support_s": 0,
+    "warning": "",
+    "min_bed_margin_mm": 103.0,
+    "min_gap_mm": 10.0,
+    "mesh_unchanged": true,
+    "settings_reloaded": true,
+    "sha256": "4e4bb460ca5e6ebb7e88a726ef62d93eb4bba201404fa9ac9f95c2c8a8b42395"
+  },
+  "EndPads": {
+    "grams": 2.8,
+    "seconds": 951,
+    "parts": {
+      "EndPad": 4
+    },
+    "layers": 25,
+    "triangles": 2224,
+    "support_s": 0,
+    "warning": "",
+    "min_bed_margin_mm": 99.2,
+    "min_gap_mm": 10.4,
+    "mesh_unchanged": true,
+    "settings_reloaded": true,
+    "sha256": "ec6659f000608276787804b62d240bc5915c733a1f9a4b663dabd5540b466be8"
+  },
+  "TopTies": {
+    "grams": 1.57,
+    "seconds": 714,
+    "parts": {
+      "TopTie": 2
+    },
+    "layers": 16,
+    "triangles": 1288,
+    "support_s": 0,
+    "warning": "",
+    "min_bed_margin_mm": 103.8,
+    "min_gap_mm": 11.6,
+    "mesh_unchanged": true,
+    "settings_reloaded": true,
+    "sha256": "ac1ecb26db9ba13b023bb831fe3377e01f77cc7a66810159ea414b35933d6fed"
+  },
+  "TwinJoin": {
+    "grams": 3.31,
+    "seconds": 1845,
+    "parts": {
+      "TwinKey": 1
+    },
+    "layers": 103,
+    "triangles": 660,
+    "support_s": 0,
+    "warning": "",
+    "min_bed_margin_mm": 118.2,
+    "min_gap_mm": null,
+    "mesh_unchanged": true,
+    "settings_reloaded": true,
+    "sha256": "e0b407710fe1509ea9f5a6dbf403035f652d4fff89f211efb321b2c7c442fd72"
+  },
+  "RearJoin": {
+    "grams": 1.67,
+    "seconds": 1502,
+    "parts": {
+      "Key": 1
+    },
+    "layers": 103,
+    "triangles": 304,
+    "support_s": 0,
+    "warning": "",
+    "min_bed_margin_mm": 120.2,
+    "min_gap_mm": null,
+    "mesh_unchanged": true,
+    "settings_reloaded": true,
+    "sha256": "c78a160f208fc6128e461a4b682cc1486ef2814cdc6d418a29dcca308856cc46"
+  },
+  "JoinFit": {
+    "grams": 4.57,
+    "seconds": 1179,
+    "parts": {
+      "JoinLeft": 1,
+      "Bridge": 1,
+      "JoinRight": 1
+    },
+    "layers": 28,
+    "triangles": 1192,
+    "support_s": 0,
+    "warning": "",
+    "min_bed_margin_mm": 92.65,
+    "min_gap_mm": 10.65,
+    "mesh_unchanged": true,
+    "settings_reloaded": true,
+    "sha256": "0b04d4a7a20e4a559ea103db55917c112fc68a156c03963c583436fb8d168938"
+  },
+  "Link2": {
+    "grams": 5.64,
+    "seconds": 1330,
+    "parts": {
+      "EndPad": 4,
+      "Bridge": 2
+    },
+    "layers": 25,
+    "triangles": 3816,
+    "support_s": 0,
+    "warning": "",
+    "min_bed_margin_mm": 100.2,
+    "min_gap_mm": 8.0,
+    "mesh_unchanged": true,
+    "settings_reloaded": true,
+    "sha256": "fc5ea88ae3f93a460c5f1c59cb7e31f54b86461cdced11bcc0e23ffebf0aab7b"
+  },
+  "Link3": {
+    "grams": 8.49,
+    "seconds": 1754,
+    "parts": {
+      "EndPad": 4,
+      "Bridge": 4
+    },
+    "layers": 25,
+    "triangles": 5408,
+    "support_s": 0,
+    "warning": "",
+    "min_bed_margin_mm": 86.8,
+    "min_gap_mm": 8.0,
+    "mesh_unchanged": true,
+    "settings_reloaded": true,
+    "sha256": "65621f0f46001e3c5dc74ce9a66f4e88795e16ed4cf208f760b1a27c23d8bbbd"
+  },
+  "Link2Top": {
+    "grams": 7.15,
+    "seconds": 1606,
+    "parts": {
+      "EndPad": 4,
+      "Bridge": 2,
+      "TopTie": 2
+    },
+    "layers": 25,
+    "triangles": 5104,
+    "support_s": 0,
+    "warning": "",
+    "min_bed_margin_mm": 87.6,
+    "min_gap_mm": 8.0,
+    "mesh_unchanged": true,
+    "settings_reloaded": true,
+    "sha256": "d2472e58064a6efac8e6ee40bbf91e1bc31cc265c4216875cc6606177571de40"
+  },
+  "Link3Top": {
+    "grams": 11.5,
+    "seconds": 2305,
+    "parts": {
+      "EndPad": 4,
+      "Bridge": 4,
+      "TopTie": 4
+    },
+    "layers": 25,
+    "triangles": 7984,
+    "support_s": 0,
+    "warning": "",
+    "min_bed_margin_mm": 60.4,
+    "min_gap_mm": 8.0,
+    "mesh_unchanged": true,
+    "settings_reloaded": true,
+    "sha256": "1a91917b0ad1cfa93ad0dae6a86b52b7effd53f090349c1c2b64e04059507f01"
+  }
+}

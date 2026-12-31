@@ -24,7 +24,7 @@ if(process.argv[2]){
  globalThis.IXMedia=window.IXMedia;
  assert(Object.keys(IXOffline).length>=20);
 }else{
- for(const n of ['catalog','zip','files','custom','preview','cups','app']){
+ for(const n of ['catalog','zip','files','custom','preview','cups','assembly','app']){
     if(n==='app')globalThis.IXPreview=(el,state)=>{el.last=state};
     run(fs.readFileSync(n+'.js','utf8'));
  }
@@ -41,6 +41,56 @@ const read=v=>run('('+v+')');
    console.log('Seven cups',starter.grams,starter.seconds,starter.plates);
    click('preset:studio');
  }
+ // Verify real project choices and every resulting connector count.
+ for(const name of ['two','three']){
+   const s=read('preset("'+name+'")'),p=read('jointPlan(preset("'+name+'"))'),b=read('bill(preset("'+name+'"))');
+   assert.deepEqual(read('restore(saveState(preset("'+name+'")))'),s);
+   console.log(name,p.width,p.depth,p.height,p.ground,p.ties.length,p.keys.length,p.twins.length,b.grams,b.seconds,b.plates);
+   if(name==='two'){assert.equal(p.keys.length,2);assert.equal(p.twins.length,1);assert.equal(p.ties.length,1)}
+   else {assert.deepEqual(p.ground,[110,220]);assert.equal(p.ties.length,2);assert.equal(p.twins.length,0)}
+   if(process.env.IX_SAMPLE_DIR){
+     const kit=await IXFiles.bundle(b,null,read('terms+notesFor(preset("'+name+'"))'),read('saveState(preset("'+name+'"),2)'),read('kitExtras(preset("'+name+'"))'));
+     fs.writeFileSync(path.join(process.env.IX_SAMPLE_DIR,'INDEX42_'+name+'.zip'),kit);
+   }
+ }
+ click('preset:three');click('joints');assert(els.sheet.innerHTML.includes('Base'));click('onlyJoins');assert(els.sheet.innerHTML.includes('Link3Top'));click('close');
+ click('column:1');click('front:scoop');assert.equal(read('door(current())'),'scoop');
+ click('columns:drop');assert.equal(read('columns(state).length'),2);click('columns:copy');assert.equal(read('columns(state).length'),3);
+ click('column:0');run("pickTop('Caddy')");assert.equal(read('current().id'),'S_Caddy');assert.equal(read('jointPlan(state).ties.length'),1);
+ click('select:0');click('front:slot');click('labels');
+ run("changeLabel(current(),0,'相机 <SD> & 键盘')");assert(read("labelArt(state)['Labels-1.svg']").includes('相机 &lt;SD&gt; &amp; 键盘'));
+ assert(!read("assemblySheet(state)").includes('<SD>'));
+ const enc=read("btoa(Array.from(new TextEncoder().encode(saveState(state)),v=>String.fromCharCode(v)).join(''))");
+ location.hash='#build='+enc;run('navigate()');assert.equal(read('state.rows[0].labels[0]'),'相机 <SD> & 键盘');location.hash='';
+ click('page:library');click('section:fronts');assert(els.blocks.innerHTML.includes('W44_OnlyScoop'));
+ click('section:joins');assert(els.blocks.innerHTML.includes('Link3Top'));click('page:build');
+ const randomChecks=run(`(()=>{
+   let seed=5419;
+   const next=n=>((seed=(seed*16807)%2147483647)%n);
+   for(let rep=0;rep<1200;rep++){
+     const cols=Array.from({length:next(3)+1},()=>{
+       const slim=!!next(2);
+       const ids=layerIDs.filter(id=>!slim||id[0]==='S');
+       const rows=Array.from({length:next(5)+1},()=>({...slot(ids[next(ids.length)]),styles:[['dial','slot','scoop'][next(3)],['dial','slot','scoop'][next(3)]]}));
+       const lid=next(2)?null:slot((slim?'S_':'W_')+(next(2)?'Tray':'Caddy'));
+       return {slim,shade:0,rows,lid};
+     });
+     const s=arrange(cols,next(cols.length)),plan=jointPlan(s),b=bill(s);
+     const qty=name=>b.files.find(v=>v.name==='STL/'+name+'.stl')?.qty||0;
+     const neighbors=cols.reduce((n,c)=>n+1+Number(splitRow(c.rows[0],c)),-1);
+     const expected=cols.reduce((n,c)=>n+2*(levels(c).length-1)+levels(c).slice(1).reduce((sum,r,i)=>sum+2*Number(splitRow(r,c)&&splitRow(c.rows[i],c)),0),0);
+     if(qty('Bridge')!==neighbors*2||qty('EndPad')!==(neighbors?4:0)||qty('TopTie')!==plan.ties.length*2||qty('TwinKey')<plan.twins.length||qty('Key')<plan.keys.length||expected!==2*plan.twins.length+plan.keys.length)throw Error('connector count');
+     if(qty('Dial')!==plan.modules.filter(m=>m.kind==='dial').length)throw Error('dial count');
+     if(plan.modules.some(m=>['slot','scoop'].includes(m.kind)&&!qty(m.id+(m.kind==='scoop'?'_Scoop':'_Slot'))))throw Error('missing open front');
+     if(b.plates!==b.files.filter(f=>f.name.startsWith('3MF/')).reduce((t,v)=>t+v.qty,0))throw Error('plate count');
+     const roundtrip=restore(saveState(s));
+     if(JSON.stringify(jointPlan(roundtrip))!==JSON.stringify(plan))throw Error('restore');
+   }
+   return true;
+ })()`);
+ assert(randomChecks);console.log('1200 combinations verified.');
+ click('preset:studio');
+
  const initial=read('bill(state)');console.log('Studio',initial.grams,initial.seconds,initial.plates);
  assert(initial.grams>1600&&initial.plates>10);assert(els.ctrl.innerHTML.includes('W44'));
  for(const k of ['studio','workshop','starter','slim','cupset']){

@@ -1,0 +1,62 @@
+{
+  "W44_Scoop": {
+    "short_axis_strokes": 132,
+    "unsupported_span_mm": 12,
+    "longest_stroke_including_anchors_mm": 14.09
+  },
+  "W44_OnlyScoop": {
+    "short_axis_strokes": 132,
+    "unsupported_span_mm": 12,
+    "longest_stroke_including_anchors_mm": 14.09
+  },
+  "W44_Slot": {
+    "short_axis_strokes": 132,
+    "unsupported_span_mm": 12,
+    "longest_stroke_including_anchors_mm": 14.09
+  },
+  "W44_OnlySlot": {
+    "short_axis_strokes": 132,
+    "unsupported_span_mm": 12,
+    "longest_stroke_including_anchors_mm": 14.09
+  },
+  "S44_Scoop": {
+    "short_axis_strokes": 74,
+    "unsupported_span_mm": 12,
+    "longest_stroke_including_anchors_mm": 14.09
+  },
+  "S44_Slot": {
+    "short_axis_strokes": 74,
+    "unsupported_span_mm": 12,
+    "longest_stroke_including_anchors_mm": 14.09
+  },
+  "W64_Scoop": {
+    "short_axis_strokes": 132,
+    "unsupported_span_mm": 12,
+    "longest_stroke_including_anchors_mm": 14.09
+  },
+  "W64_Slot": {
+    "short_axis_strokes": 132,
+    "unsupported_span_mm": 12,
+    "longest_stroke_including_anchors_mm": 14.09
+  },
+  "S64_Scoop": {
+    "short_axis_strokes": 74,
+    "unsupported_span_mm": 12,
+    "longest_stroke_including_anchors_mm": 14.09
+  },
+  "S64_Slot": {
+    "short_axis_strokes": 74,
+    "unsupported_span_mm": 12,
+    "longest_stroke_including_anchors_mm": 14.09
+  },
+  "W88_Scoop": {
+    "short_axis_strokes": 132,
+    "unsupported_span_mm": 12,
+    "longest_stroke_including_anchors_mm": 14.09
+  },
+  "W88_Slot": {
+    "short_axis_strokes": 132,
+    "unsupported_span_mm": 12,
+    "longest_stroke_including_anchors_mm": 14.09
+  }
+}

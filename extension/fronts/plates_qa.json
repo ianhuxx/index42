@@ -1,0 +1,2424 @@
+{
+  "method": "Check flattened, millimetre 3MF plate files independently of CAD source and slicer.\n\nRequires NumPy, trimesh, SciPy, Shapely >=2, manifold3d. Every build-item\ntransform is applied before any check. Results refer to 256 mm square A1 bed.\nMesh intersection screening uses numerical SAT, not an exact arithmetic proof.\nEach section is sampled at the nominal layer midpoint. Unconnected islands and\ngrowth beyond a 4 mm reach from the previous section require inspection. Such\ngrowth may be an unsupported cantilever >4 mm or a bridge >8 mm. This is not a\nprediction of nozzle path, sag, material, stiffness or print success.\n",
+  "parameters": {
+    "bed_mm": 256.0,
+    "layer_mm": 0.2,
+    "min_margin_mm": 3.0,
+    "min_gap_mm": 2.0
+  },
+  "summary": {
+    "plates": 21,
+    "items": 39,
+    "unique_oriented_meshes": 23,
+    "min_margin_mm": 10.0,
+    "max_z_mm": 90.55,
+    "min_plan_gap_mm": 6.8,
+    "errors": 0,
+    "review": 12
+  },
+  "plates": [
+    {
+      "file": "S44_OpenA.3mf",
+      "ok": true,
+      "errors": [],
+      "review": [],
+      "parts": 4,
+      "min_bed_margin_mm": 12.675,
+      "max_z_mm": 46.55,
+      "min_plan_gap_mm": 11.0,
+      "closest_pairs": [
+        {
+          "a": "3 Key",
+          "b": "4 Key",
+          "plan_gap_mm": 11.0
+        },
+        {
+          "a": "1 S44_Frame",
+          "b": "2 S44_Bin",
+          "plan_gap_mm": 16.5
+        },
+        {
+          "a": "2 S44_Bin",
+          "b": "3 Key",
+          "plan_gap_mm": 17.2
+        },
+        {
+          "a": "2 S44_Bin",
+          "b": "4 Key",
+          "plan_gap_mm": 17.2
+        },
+        {
+          "a": "1 S44_Frame",
+          "b": "3 Key",
+          "plan_gap_mm": 34.4941
+        }
+      ],
+      "objects": [
+        {
+          "name": "1 S44_Frame",
+          "bounds_mm": [
+            [
+              15.3,
+              12.675,
+              0.0
+            ],
+            [
+              124.7,
+              203.325,
+              46.55
+            ]
+          ],
+          "size_mm": [
+            109.4,
+            190.65,
+            46.55
+          ],
+          "margin_mm": 12.675,
+          "vertices": 1692,
+          "triangles": 3384,
+          "volume_mm3": 220240.1359,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.0012312585715969224,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 41579,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 233,
+            "first_midsection_area_mm2": 19741.359,
+            "bridge_flags": 0,
+            "first_bridge_flags": [],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": []
+        },
+        {
+          "name": "2 S44_Bin",
+          "bounds_mm": [
+            [
+              141.2,
+              15.0,
+              0.0
+            ],
+            [
+              230.8,
+              201.0,
+              38.2
+            ]
+          ],
+          "size_mm": [
+            89.6,
+            186.0,
+            38.2
+          ],
+          "margin_mm": 15.0,
+          "vertices": 279,
+          "triangles": 554,
+          "volume_mm3": 74217.6402,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.027010275700001057,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 5349,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 191,
+            "first_midsection_area_mm2": 15666.766,
+            "bridge_flags": 0,
+            "first_bridge_flags": [],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": []
+        },
+        {
+          "name": "3 Key",
+          "bounds_mm": [
+            [
+              152.5,
+              218.2,
+              0.0
+            ],
+            [
+              161.5,
+              233.8,
+              20.5
+            ]
+          ],
+          "size_mm": [
+            9.0,
+            15.6,
+            20.5
+          ],
+          "margin_mm": 22.2,
+          "vertices": 154,
+          "triangles": 304,
+          "volume_mm3": 1405.3957,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.008077455999998165,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 2793,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 103,
+            "first_midsection_area_mm2": 120.678,
+            "bridge_flags": 0,
+            "first_bridge_flags": [],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": []
+        },
+        {
+          "name": "4 Key",
+          "bounds_mm": [
+            [
+              172.5,
+              218.2,
+              0.0
+            ],
+            [
+              181.5,
+              233.8,
+              20.5
+            ]
+          ],
+          "size_mm": [
+            9.0,
+            15.6,
+            20.5
+          ],
+          "margin_mm": 22.2,
+          "vertices": 154,
+          "triangles": 304,
+          "volume_mm3": 1405.3957,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.008077455999998165,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 2793,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 103,
+            "first_midsection_area_mm2": 120.678,
+            "bridge_flags": 0,
+            "first_bridge_flags": [],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": []
+        }
+      ]
+    },
+    {
+      "file": "S44_Scoop.3mf",
+      "ok": true,
+      "errors": [],
+      "review": [
+        "1 S44_Scoop: review large bridge/cantilever"
+      ],
+      "parts": 1,
+      "min_bed_margin_mm": 74.0,
+      "max_z_mm": 14.9,
+      "min_plan_gap_mm": null,
+      "closest_pairs": [],
+      "objects": [
+        {
+          "name": "1 S44_Scoop",
+          "bounds_mm": [
+            [
+              74.0,
+              106.8,
+              0.0
+            ],
+            [
+              182.0,
+              149.2,
+              14.9
+            ]
+          ],
+          "size_mm": [
+            108.0,
+            42.4,
+            14.9
+          ],
+          "margin_mm": 74.0,
+          "vertices": 664,
+          "triangles": 1324,
+          "volume_mm3": 21682.5122,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.0011140447499997062,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 16002,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 75,
+            "first_midsection_area_mm2": 3582.156,
+            "bridge_flags": 1,
+            "first_bridge_flags": [
+              {
+                "z_mm": 0.7,
+                "reach_mm_capped_12": 6.0,
+                "area_beyond_4mm_mm2": 72.0,
+                "bounds_mm": [
+                  8.6,
+                  19.2,
+                  26.6,
+                  23.2
+                ]
+              }
+            ],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": [
+            "review large bridge/cantilever"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "S44_Slot.3mf",
+      "ok": true,
+      "errors": [],
+      "review": [
+        "1 S44_Slot: review large bridge/cantilever"
+      ],
+      "parts": 1,
+      "min_bed_margin_mm": 74.0,
+      "max_z_mm": 14.9,
+      "min_plan_gap_mm": null,
+      "closest_pairs": [],
+      "objects": [
+        {
+          "name": "1 S44_Slot",
+          "bounds_mm": [
+            [
+              74.0,
+              106.8,
+              0.0
+            ],
+            [
+              182.0,
+              149.2,
+              14.9
+            ]
+          ],
+          "size_mm": [
+            108.0,
+            42.4,
+            14.9
+          ],
+          "margin_mm": 74.0,
+          "vertices": 596,
+          "triangles": 1192,
+          "volume_mm3": 21463.3481,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.0011140447499997062,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 12168,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 75,
+            "first_midsection_area_mm2": 3511.953,
+            "bridge_flags": 1,
+            "first_bridge_flags": [
+              {
+                "z_mm": 0.7,
+                "reach_mm_capped_12": 6.0,
+                "area_beyond_4mm_mm2": 72.0,
+                "bounds_mm": [
+                  8.6,
+                  19.2,
+                  26.6,
+                  23.2
+                ]
+              }
+            ],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": [
+            "review large bridge/cantilever"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "S64_OpenA.3mf",
+      "ok": true,
+      "errors": [],
+      "review": [],
+      "parts": 4,
+      "min_bed_margin_mm": 12.675,
+      "max_z_mm": 66.55,
+      "min_plan_gap_mm": 11.0,
+      "closest_pairs": [
+        {
+          "a": "3 Key",
+          "b": "4 Key",
+          "plan_gap_mm": 11.0
+        },
+        {
+          "a": "1 S64_Frame",
+          "b": "2 S64_Bin",
+          "plan_gap_mm": 16.5
+        },
+        {
+          "a": "2 S64_Bin",
+          "b": "3 Key",
+          "plan_gap_mm": 17.2
+        },
+        {
+          "a": "2 S64_Bin",
+          "b": "4 Key",
+          "plan_gap_mm": 17.2
+        },
+        {
+          "a": "1 S64_Frame",
+          "b": "3 Key",
+          "plan_gap_mm": 34.4941
+        }
+      ],
+      "objects": [
+        {
+          "name": "1 S64_Frame",
+          "bounds_mm": [
+            [
+              15.3,
+              12.675,
+              0.0
+            ],
+            [
+              124.7,
+              203.325,
+              66.55
+            ]
+          ],
+          "size_mm": [
+            109.4,
+            190.65,
+            66.55
+          ],
+          "margin_mm": 12.675,
+          "vertices": 1692,
+          "triangles": 3384,
+          "volume_mm3": 291562.415,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.0012312585715969224,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 41297,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 333,
+            "first_midsection_area_mm2": 19741.359,
+            "bridge_flags": 0,
+            "first_bridge_flags": [],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": []
+        },
+        {
+          "name": "2 S64_Bin",
+          "bounds_mm": [
+            [
+              141.2,
+              15.0,
+              0.0
+            ],
+            [
+              230.8,
+              201.0,
+              58.2
+            ]
+          ],
+          "size_mm": [
+            89.6,
+            186.0,
+            58.2
+          ],
+          "margin_mm": 15.0,
+          "vertices": 278,
+          "triangles": 552,
+          "volume_mm3": 98090.156,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.0002912542500025466,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 5261,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 291,
+            "first_midsection_area_mm2": 15666.766,
+            "bridge_flags": 0,
+            "first_bridge_flags": [],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": []
+        },
+        {
+          "name": "3 Key",
+          "bounds_mm": [
+            [
+              152.5,
+              218.2,
+              0.0
+            ],
+            [
+              161.5,
+              233.8,
+              20.5
+            ]
+          ],
+          "size_mm": [
+            9.0,
+            15.6,
+            20.5
+          ],
+          "margin_mm": 22.2,
+          "vertices": 154,
+          "triangles": 304,
+          "volume_mm3": 1405.3957,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.008077455999998165,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 2793,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 103,
+            "first_midsection_area_mm2": 120.678,
+            "bridge_flags": 0,
+            "first_bridge_flags": [],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": []
+        },
+        {
+          "name": "4 Key",
+          "bounds_mm": [
+            [
+              172.5,
+              218.2,
+              0.0
+            ],
+            [
+              181.5,
+              233.8,
+              20.5
+            ]
+          ],
+          "size_mm": [
+            9.0,
+            15.6,
+            20.5
+          ],
+          "margin_mm": 22.2,
+          "vertices": 154,
+          "triangles": 304,
+          "volume_mm3": 1405.3957,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.008077455999998165,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 2793,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 103,
+            "first_midsection_area_mm2": 120.678,
+            "bridge_flags": 0,
+            "first_bridge_flags": [],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": []
+        }
+      ]
+    },
+    {
+      "file": "S64_Scoop.3mf",
+      "ok": true,
+      "errors": [],
+      "review": [
+        "1 S64_Scoop: review large bridge/cantilever"
+      ],
+      "parts": 1,
+      "min_bed_margin_mm": 74.0,
+      "max_z_mm": 14.9,
+      "min_plan_gap_mm": null,
+      "closest_pairs": [],
+      "objects": [
+        {
+          "name": "1 S64_Scoop",
+          "bounds_mm": [
+            [
+              74.0,
+              96.8,
+              0.0
+            ],
+            [
+              182.0,
+              159.2,
+              14.9
+            ]
+          ],
+          "size_mm": [
+            108.0,
+            62.4,
+            14.9
+          ],
+          "margin_mm": 74.0,
+          "vertices": 664,
+          "triangles": 1324,
+          "volume_mm3": 33178.6622,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.0011140447499997062,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 16436,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 75,
+            "first_midsection_area_mm2": 5721.356,
+            "bridge_flags": 1,
+            "first_bridge_flags": [
+              {
+                "z_mm": 0.7,
+                "reach_mm_capped_12": 6.0,
+                "area_beyond_4mm_mm2": 72.0,
+                "bounds_mm": [
+                  8.6,
+                  29.2,
+                  26.6,
+                  33.2
+                ]
+              }
+            ],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": [
+            "review large bridge/cantilever"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "S64_Slot.3mf",
+      "ok": true,
+      "errors": [],
+      "review": [
+        "1 S64_Slot: review large bridge/cantilever"
+      ],
+      "parts": 1,
+      "min_bed_margin_mm": 74.0,
+      "max_z_mm": 14.9,
+      "min_plan_gap_mm": null,
+      "closest_pairs": [],
+      "objects": [
+        {
+          "name": "1 S64_Slot",
+          "bounds_mm": [
+            [
+              74.0,
+              96.8,
+              0.0
+            ],
+            [
+              182.0,
+              159.2,
+              14.9
+            ]
+          ],
+          "size_mm": [
+            108.0,
+            62.4,
+            14.9
+          ],
+          "margin_mm": 74.0,
+          "vertices": 596,
+          "triangles": 1192,
+          "volume_mm3": 32959.4981,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.0011140447499997062,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 12136,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 75,
+            "first_midsection_area_mm2": 5651.153,
+            "bridge_flags": 1,
+            "first_bridge_flags": [
+              {
+                "z_mm": 0.7,
+                "reach_mm_capped_12": 6.0,
+                "area_beyond_4mm_mm2": 72.0,
+                "bounds_mm": [
+                  8.6,
+                  29.2,
+                  26.6,
+                  33.2
+                ]
+              }
+            ],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": [
+            "review large bridge/cantilever"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "S_Caddy.3mf",
+      "ok": true,
+      "errors": [],
+      "review": [],
+      "parts": 3,
+      "min_bed_margin_mm": 15.0,
+      "max_z_mm": 34.0,
+      "min_plan_gap_mm": 9.2,
+      "closest_pairs": [
+        {
+          "a": "1 S_Caddy",
+          "b": "2 Key",
+          "plan_gap_mm": 9.2
+        },
+        {
+          "a": "1 S_Caddy",
+          "b": "3 Key",
+          "plan_gap_mm": 9.2
+        },
+        {
+          "a": "2 Key",
+          "b": "3 Key",
+          "plan_gap_mm": 11.0
+        }
+      ],
+      "objects": [
+        {
+          "name": "1 S_Caddy",
+          "bounds_mm": [
+            [
+              73.3,
+              15.0,
+              0.0
+            ],
+            [
+              182.7,
+              211.0,
+              34.0
+            ]
+          ],
+          "size_mm": [
+            109.4,
+            196.0,
+            34.0
+          ],
+          "margin_mm": 15.0,
+          "vertices": 826,
+          "triangles": 1648,
+          "volume_mm3": 223369.6977,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.00593508124999963,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 23937,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 170,
+            "first_midsection_area_mm2": 20626.97,
+            "bridge_flags": 0,
+            "first_bridge_flags": [],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": []
+        },
+        {
+          "name": "2 Key",
+          "bounds_mm": [
+            [
+              103.5,
+              220.2,
+              0.0
+            ],
+            [
+              112.5,
+              235.8,
+              20.5
+            ]
+          ],
+          "size_mm": [
+            9.0,
+            15.6,
+            20.5
+          ],
+          "margin_mm": 20.2,
+          "vertices": 154,
+          "triangles": 304,
+          "volume_mm3": 1405.3957,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.008077455999998165,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 2793,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 103,
+            "first_midsection_area_mm2": 120.678,
+            "bridge_flags": 0,
+            "first_bridge_flags": [],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": []
+        },
+        {
+          "name": "3 Key",
+          "bounds_mm": [
+            [
+              123.5,
+              220.2,
+              0.0
+            ],
+            [
+              132.5,
+              235.8,
+              20.5
+            ]
+          ],
+          "size_mm": [
+            9.0,
+            15.6,
+            20.5
+          ],
+          "margin_mm": 20.2,
+          "vertices": 154,
+          "triangles": 304,
+          "volume_mm3": 1405.3957,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.008077455999998165,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 2793,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 103,
+            "first_midsection_area_mm2": 120.678,
+            "bridge_flags": 0,
+            "first_bridge_flags": [],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": []
+        }
+      ]
+    },
+    {
+      "file": "W44_OnlyScoop.3mf",
+      "ok": true,
+      "errors": [],
+      "review": [
+        "1 W44_Scoop: review large bridge/cantilever"
+      ],
+      "parts": 1,
+      "min_bed_margin_mm": 19.0,
+      "max_z_mm": 14.9,
+      "min_plan_gap_mm": null,
+      "closest_pairs": [],
+      "objects": [
+        {
+          "name": "1 W44_Scoop",
+          "bounds_mm": [
+            [
+              19.0,
+              106.8,
+              0.0
+            ],
+            [
+              237.0,
+              149.2,
+              14.9
+            ]
+          ],
+          "size_mm": [
+            218.0,
+            42.4,
+            14.9
+          ],
+          "margin_mm": 19.0,
+          "vertices": 664,
+          "triangles": 1324,
+          "volume_mm3": 38728.3353,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.001114044750000533,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 17729,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 75,
+            "first_midsection_area_mm2": 7531.516,
+            "bridge_flags": 1,
+            "first_bridge_flags": [
+              {
+                "z_mm": 0.7,
+                "reach_mm_capped_12": 6.0,
+                "area_beyond_4mm_mm2": 160.0,
+                "bounds_mm": [
+                  11.0,
+                  19.2,
+                  51.0,
+                  23.2
+                ]
+              }
+            ],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": [
+            "review large bridge/cantilever"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "W44_OnlySlot.3mf",
+      "ok": true,
+      "errors": [],
+      "review": [
+        "1 W44_Slot: review large bridge/cantilever"
+      ],
+      "parts": 1,
+      "min_bed_margin_mm": 19.0,
+      "max_z_mm": 14.9,
+      "min_plan_gap_mm": null,
+      "closest_pairs": [],
+      "objects": [
+        {
+          "name": "1 W44_Slot",
+          "bounds_mm": [
+            [
+              19.0,
+              106.8,
+              0.0
+            ],
+            [
+              237.0,
+              149.2,
+              14.9
+            ]
+          ],
+          "size_mm": [
+            218.0,
+            42.4,
+            14.9
+          ],
+          "margin_mm": 19.0,
+          "vertices": 596,
+          "triangles": 1192,
+          "volume_mm3": 37743.489,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.001114044750000533,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 12644,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 75,
+            "first_midsection_area_mm2": 7262.078,
+            "bridge_flags": 1,
+            "first_bridge_flags": [
+              {
+                "z_mm": 0.7,
+                "reach_mm_capped_12": 6.0,
+                "area_beyond_4mm_mm2": 160.0,
+                "bounds_mm": [
+                  11.0,
+                  19.2,
+                  51.0,
+                  23.2
+                ]
+              }
+            ],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": [
+            "review large bridge/cantilever"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "W44_OpenA.3mf",
+      "ok": true,
+      "errors": [],
+      "review": [],
+      "parts": 3,
+      "min_bed_margin_mm": 12.675,
+      "max_z_mm": 46.55,
+      "min_plan_gap_mm": 11.0,
+      "closest_pairs": [
+        {
+          "a": "2 Key",
+          "b": "3 Key",
+          "plan_gap_mm": 11.0
+        },
+        {
+          "a": "1 W44_Frame",
+          "b": "2 Key",
+          "plan_gap_mm": 14.875
+        },
+        {
+          "a": "1 W44_Frame",
+          "b": "3 Key",
+          "plan_gap_mm": 14.875
+        }
+      ],
+      "objects": [
+        {
+          "name": "1 W44_Frame",
+          "bounds_mm": [
+            [
+              18.3,
+              12.675,
+              0.0
+            ],
+            [
+              237.7,
+              203.325,
+              46.55
+            ]
+          ],
+          "size_mm": [
+            219.4,
+            190.65,
+            46.55
+          ],
+          "margin_mm": 12.675,
+          "vertices": 2122,
+          "triangles": 4244,
+          "volume_mm3": 314115.0388,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.0013303260840860428,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 59721,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 233,
+            "first_midsection_area_mm2": 40266.992,
+            "bridge_flags": 0,
+            "first_bridge_flags": [],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": []
+        },
+        {
+          "name": "2 Key",
+          "bounds_mm": [
+            [
+              126.5,
+              218.2,
+              0.0
+            ],
+            [
+              135.5,
+              233.8,
+              20.5
+            ]
+          ],
+          "size_mm": [
+            9.0,
+            15.6,
+            20.5
+          ],
+          "margin_mm": 22.2,
+          "vertices": 154,
+          "triangles": 304,
+          "volume_mm3": 1405.3957,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.008077455999998165,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 2793,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 103,
+            "first_midsection_area_mm2": 120.678,
+            "bridge_flags": 0,
+            "first_bridge_flags": [],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": []
+        },
+        {
+          "name": "3 Key",
+          "bounds_mm": [
+            [
+              146.5,
+              218.2,
+              0.0
+            ],
+            [
+              155.5,
+              233.8,
+              20.5
+            ]
+          ],
+          "size_mm": [
+            9.0,
+            15.6,
+            20.5
+          ],
+          "margin_mm": 22.2,
+          "vertices": 154,
+          "triangles": 304,
+          "volume_mm3": 1405.3957,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.008077455999998165,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 2793,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 103,
+            "first_midsection_area_mm2": 120.678,
+            "bridge_flags": 0,
+            "first_bridge_flags": [],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": []
+        }
+      ]
+    },
+    {
+      "file": "W44_Scoop.3mf",
+      "ok": true,
+      "errors": [],
+      "review": [
+        "2 W44_Scoop: review large bridge/cantilever"
+      ],
+      "parts": 2,
+      "min_bed_margin_mm": 10.0,
+      "max_z_mm": 38.2,
+      "min_plan_gap_mm": 6.8,
+      "closest_pairs": [
+        {
+          "a": "1 W44_Bin",
+          "b": "2 W44_Scoop",
+          "plan_gap_mm": 6.8
+        }
+      ],
+      "objects": [
+        {
+          "name": "1 W44_Bin",
+          "bounds_mm": [
+            [
+              28.2,
+              10.0,
+              0.0
+            ],
+            [
+              227.8,
+              196.0,
+              38.2
+            ]
+          ],
+          "size_mm": [
+            199.6,
+            186.0,
+            38.2
+          ],
+          "margin_mm": 10.0,
+          "vertices": 278,
+          "triangles": 552,
+          "volume_mm3": 128642.145,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.027010275700002084,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 5416,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 191,
+            "first_midsection_area_mm2": 34863.942,
+            "bridge_flags": 0,
+            "first_bridge_flags": [],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": []
+        },
+        {
+          "name": "2 W44_Scoop",
+          "bounds_mm": [
+            [
+              19.0,
+              202.8,
+              0.0
+            ],
+            [
+              237.0,
+              245.2,
+              14.9
+            ]
+          ],
+          "size_mm": [
+            218.0,
+            42.4,
+            14.9
+          ],
+          "margin_mm": 10.8,
+          "vertices": 664,
+          "triangles": 1324,
+          "volume_mm3": 38728.3353,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.001114044750000533,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 17729,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 75,
+            "first_midsection_area_mm2": 7531.516,
+            "bridge_flags": 1,
+            "first_bridge_flags": [
+              {
+                "z_mm": 0.7,
+                "reach_mm_capped_12": 6.0,
+                "area_beyond_4mm_mm2": 160.0,
+                "bounds_mm": [
+                  11.0,
+                  19.2,
+                  51.0,
+                  23.2
+                ]
+              }
+            ],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": [
+            "review large bridge/cantilever"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "W44_Slot.3mf",
+      "ok": true,
+      "errors": [],
+      "review": [
+        "2 W44_Slot: review large bridge/cantilever"
+      ],
+      "parts": 2,
+      "min_bed_margin_mm": 10.0,
+      "max_z_mm": 38.2,
+      "min_plan_gap_mm": 6.8,
+      "closest_pairs": [
+        {
+          "a": "1 W44_Bin",
+          "b": "2 W44_Slot",
+          "plan_gap_mm": 6.8
+        }
+      ],
+      "objects": [
+        {
+          "name": "1 W44_Bin",
+          "bounds_mm": [
+            [
+              28.2,
+              10.0,
+              0.0
+            ],
+            [
+              227.8,
+              196.0,
+              38.2
+            ]
+          ],
+          "size_mm": [
+            199.6,
+            186.0,
+            38.2
+          ],
+          "margin_mm": 10.0,
+          "vertices": 278,
+          "triangles": 552,
+          "volume_mm3": 128642.145,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.027010275700002084,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 5416,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 191,
+            "first_midsection_area_mm2": 34863.942,
+            "bridge_flags": 0,
+            "first_bridge_flags": [],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": []
+        },
+        {
+          "name": "2 W44_Slot",
+          "bounds_mm": [
+            [
+              19.0,
+              202.8,
+              0.0
+            ],
+            [
+              237.0,
+              245.2,
+              14.9
+            ]
+          ],
+          "size_mm": [
+            218.0,
+            42.4,
+            14.9
+          ],
+          "margin_mm": 10.8,
+          "vertices": 596,
+          "triangles": 1192,
+          "volume_mm3": 37743.489,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.001114044750000533,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 12644,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 75,
+            "first_midsection_area_mm2": 7262.078,
+            "bridge_flags": 1,
+            "first_bridge_flags": [
+              {
+                "z_mm": 0.7,
+                "reach_mm_capped_12": 6.0,
+                "area_beyond_4mm_mm2": 160.0,
+                "bounds_mm": [
+                  11.0,
+                  19.2,
+                  51.0,
+                  23.2
+                ]
+              }
+            ],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": [
+            "review large bridge/cantilever"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "W64_OpenA.3mf",
+      "ok": true,
+      "errors": [],
+      "review": [],
+      "parts": 3,
+      "min_bed_margin_mm": 12.675,
+      "max_z_mm": 66.55,
+      "min_plan_gap_mm": 11.0,
+      "closest_pairs": [
+        {
+          "a": "2 Key",
+          "b": "3 Key",
+          "plan_gap_mm": 11.0
+        },
+        {
+          "a": "1 W64_Frame",
+          "b": "2 Key",
+          "plan_gap_mm": 14.875
+        },
+        {
+          "a": "1 W64_Frame",
+          "b": "3 Key",
+          "plan_gap_mm": 14.875
+        }
+      ],
+      "objects": [
+        {
+          "name": "1 W64_Frame",
+          "bounds_mm": [
+            [
+              18.3,
+              12.675,
+              0.0
+            ],
+            [
+              237.7,
+              203.325,
+              66.55
+            ]
+          ],
+          "size_mm": [
+            219.4,
+            190.65,
+            66.55
+          ],
+          "margin_mm": 12.675,
+          "vertices": 2122,
+          "triangles": 4244,
+          "volume_mm3": 394677.3179,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.0013303260840860428,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 59729,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 333,
+            "first_midsection_area_mm2": 40266.992,
+            "bridge_flags": 0,
+            "first_bridge_flags": [],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": []
+        },
+        {
+          "name": "2 Key",
+          "bounds_mm": [
+            [
+              126.5,
+              218.2,
+              0.0
+            ],
+            [
+              135.5,
+              233.8,
+              20.5
+            ]
+          ],
+          "size_mm": [
+            9.0,
+            15.6,
+            20.5
+          ],
+          "margin_mm": 22.2,
+          "vertices": 154,
+          "triangles": 304,
+          "volume_mm3": 1405.3957,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.008077455999998165,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 2793,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 103,
+            "first_midsection_area_mm2": 120.678,
+            "bridge_flags": 0,
+            "first_bridge_flags": [],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": []
+        },
+        {
+          "name": "3 Key",
+          "bounds_mm": [
+            [
+              146.5,
+              218.2,
+              0.0
+            ],
+            [
+              155.5,
+              233.8,
+              20.5
+            ]
+          ],
+          "size_mm": [
+            9.0,
+            15.6,
+            20.5
+          ],
+          "margin_mm": 22.2,
+          "vertices": 154,
+          "triangles": 304,
+          "volume_mm3": 1405.3957,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.008077455999998165,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 2793,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 103,
+            "first_midsection_area_mm2": 120.678,
+            "bridge_flags": 0,
+            "first_bridge_flags": [],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": []
+        }
+      ]
+    },
+    {
+      "file": "W64_OpenB.3mf",
+      "ok": true,
+      "errors": [],
+      "review": [],
+      "parts": 1,
+      "min_bed_margin_mm": 28.2,
+      "max_z_mm": 58.2,
+      "min_plan_gap_mm": null,
+      "closest_pairs": [],
+      "objects": [
+        {
+          "name": "1 W64_Bin",
+          "bounds_mm": [
+            [
+              28.2,
+              35.0,
+              0.0
+            ],
+            [
+              227.8,
+              221.0,
+              58.2
+            ]
+          ],
+          "size_mm": [
+            199.6,
+            186.0,
+            58.2
+          ],
+          "margin_mm": 28.2,
+          "vertices": 278,
+          "triangles": 552,
+          "volume_mm3": 161314.1693,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.027010275700002084,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 5433,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 291,
+            "first_midsection_area_mm2": 34863.942,
+            "bridge_flags": 0,
+            "first_bridge_flags": [],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": []
+        }
+      ]
+    },
+    {
+      "file": "W64_Scoop.3mf",
+      "ok": true,
+      "errors": [],
+      "review": [
+        "1 W64_Scoop: review large bridge/cantilever"
+      ],
+      "parts": 1,
+      "min_bed_margin_mm": 19.0,
+      "max_z_mm": 14.9,
+      "min_plan_gap_mm": null,
+      "closest_pairs": [],
+      "objects": [
+        {
+          "name": "1 W64_Scoop",
+          "bounds_mm": [
+            [
+              19.0,
+              96.8,
+              0.0
+            ],
+            [
+              237.0,
+              159.2,
+              14.9
+            ]
+          ],
+          "size_mm": [
+            218.0,
+            62.4,
+            14.9
+          ],
+          "margin_mm": 19.0,
+          "vertices": 664,
+          "triangles": 1324,
+          "volume_mm3": 59024.4853,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.0011140447500004838,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 17016,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 75,
+            "first_midsection_area_mm2": 11870.716,
+            "bridge_flags": 1,
+            "first_bridge_flags": [
+              {
+                "z_mm": 0.7,
+                "reach_mm_capped_12": 6.0,
+                "area_beyond_4mm_mm2": 160.0,
+                "bounds_mm": [
+                  11.0,
+                  29.2,
+                  51.0,
+                  33.2
+                ]
+              }
+            ],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": [
+            "review large bridge/cantilever"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "W64_Slot.3mf",
+      "ok": true,
+      "errors": [],
+      "review": [
+        "1 W64_Slot: review large bridge/cantilever"
+      ],
+      "parts": 1,
+      "min_bed_margin_mm": 19.0,
+      "max_z_mm": 14.9,
+      "min_plan_gap_mm": null,
+      "closest_pairs": [],
+      "objects": [
+        {
+          "name": "1 W64_Slot",
+          "bounds_mm": [
+            [
+              19.0,
+              96.8,
+              0.0
+            ],
+            [
+              237.0,
+              159.2,
+              14.9
+            ]
+          ],
+          "size_mm": [
+            218.0,
+            62.4,
+            14.9
+          ],
+          "margin_mm": 19.0,
+          "vertices": 596,
+          "triangles": 1192,
+          "volume_mm3": 58039.639,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.0011140447500004838,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 12113,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 75,
+            "first_midsection_area_mm2": 11601.278,
+            "bridge_flags": 1,
+            "first_bridge_flags": [
+              {
+                "z_mm": 0.7,
+                "reach_mm_capped_12": 6.0,
+                "area_beyond_4mm_mm2": 160.0,
+                "bounds_mm": [
+                  11.0,
+                  29.2,
+                  51.0,
+                  33.2
+                ]
+              }
+            ],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": [
+            "review large bridge/cantilever"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "W88_OpenA.3mf",
+      "ok": true,
+      "errors": [],
+      "review": [],
+      "parts": 3,
+      "min_bed_margin_mm": 12.675,
+      "max_z_mm": 90.55,
+      "min_plan_gap_mm": 11.0,
+      "closest_pairs": [
+        {
+          "a": "2 Key",
+          "b": "3 Key",
+          "plan_gap_mm": 11.0
+        },
+        {
+          "a": "1 W88_Frame",
+          "b": "2 Key",
+          "plan_gap_mm": 14.875
+        },
+        {
+          "a": "1 W88_Frame",
+          "b": "3 Key",
+          "plan_gap_mm": 14.875
+        }
+      ],
+      "objects": [
+        {
+          "name": "1 W88_Frame",
+          "bounds_mm": [
+            [
+              18.3,
+              12.675,
+              0.0
+            ],
+            [
+              237.7,
+              203.325,
+              90.55
+            ]
+          ],
+          "size_mm": [
+            219.4,
+            190.65,
+            90.55
+          ],
+          "margin_mm": 12.675,
+          "vertices": 2122,
+          "triangles": 4244,
+          "volume_mm3": 491352.0528,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.0013303260840860428,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 60383,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 453,
+            "first_midsection_area_mm2": 40266.992,
+            "bridge_flags": 0,
+            "first_bridge_flags": [],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": []
+        },
+        {
+          "name": "2 Key",
+          "bounds_mm": [
+            [
+              126.5,
+              218.2,
+              0.0
+            ],
+            [
+              135.5,
+              233.8,
+              20.5
+            ]
+          ],
+          "size_mm": [
+            9.0,
+            15.6,
+            20.5
+          ],
+          "margin_mm": 22.2,
+          "vertices": 154,
+          "triangles": 304,
+          "volume_mm3": 1405.3957,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.008077455999998165,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 2793,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 103,
+            "first_midsection_area_mm2": 120.678,
+            "bridge_flags": 0,
+            "first_bridge_flags": [],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": []
+        },
+        {
+          "name": "3 Key",
+          "bounds_mm": [
+            [
+              146.5,
+              218.2,
+              0.0
+            ],
+            [
+              155.5,
+              233.8,
+              20.5
+            ]
+          ],
+          "size_mm": [
+            9.0,
+            15.6,
+            20.5
+          ],
+          "margin_mm": 22.2,
+          "vertices": 154,
+          "triangles": 304,
+          "volume_mm3": 1405.3957,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.008077455999998165,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 2793,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 103,
+            "first_midsection_area_mm2": 120.678,
+            "bridge_flags": 0,
+            "first_bridge_flags": [],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": []
+        }
+      ]
+    },
+    {
+      "file": "W88_OpenB.3mf",
+      "ok": true,
+      "errors": [],
+      "review": [],
+      "parts": 1,
+      "min_bed_margin_mm": 28.2,
+      "max_z_mm": 82.2,
+      "min_plan_gap_mm": null,
+      "closest_pairs": [],
+      "objects": [
+        {
+          "name": "1 W88_Bin",
+          "bounds_mm": [
+            [
+              28.2,
+              35.0,
+              0.0
+            ],
+            [
+              227.8,
+              221.0,
+              82.2
+            ]
+          ],
+          "size_mm": [
+            199.6,
+            186.0,
+            82.2
+          ],
+          "margin_mm": 28.2,
+          "vertices": 278,
+          "triangles": 552,
+          "volume_mm3": 200520.5984,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.027010275700002084,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 5487,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 411,
+            "first_midsection_area_mm2": 34863.942,
+            "bridge_flags": 0,
+            "first_bridge_flags": [],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": []
+        }
+      ]
+    },
+    {
+      "file": "W88_Scoop.3mf",
+      "ok": true,
+      "errors": [],
+      "review": [
+        "1 W88_Scoop: review large bridge/cantilever"
+      ],
+      "parts": 1,
+      "min_bed_margin_mm": 19.0,
+      "max_z_mm": 14.9,
+      "min_plan_gap_mm": null,
+      "closest_pairs": [],
+      "objects": [
+        {
+          "name": "1 W88_Scoop",
+          "bounds_mm": [
+            [
+              19.0,
+              84.8,
+              0.0
+            ],
+            [
+              237.0,
+              171.2,
+              14.9
+            ]
+          ],
+          "size_mm": [
+            218.0,
+            86.4,
+            14.9
+          ],
+          "margin_mm": 19.0,
+          "vertices": 664,
+          "triangles": 1324,
+          "volume_mm3": 83379.8653,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.0011140447499982968,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 16843,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 75,
+            "first_midsection_area_mm2": 17077.756,
+            "bridge_flags": 1,
+            "first_bridge_flags": [
+              {
+                "z_mm": 0.7,
+                "reach_mm_capped_12": 6.0,
+                "area_beyond_4mm_mm2": 160.0,
+                "bounds_mm": [
+                  11.0,
+                  41.2,
+                  51.0,
+                  45.2
+                ]
+              }
+            ],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": [
+            "review large bridge/cantilever"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "W88_Slot.3mf",
+      "ok": true,
+      "errors": [],
+      "review": [
+        "1 W88_Slot: review large bridge/cantilever"
+      ],
+      "parts": 1,
+      "min_bed_margin_mm": 19.0,
+      "max_z_mm": 14.9,
+      "min_plan_gap_mm": null,
+      "closest_pairs": [],
+      "objects": [
+        {
+          "name": "1 W88_Slot",
+          "bounds_mm": [
+            [
+              19.0,
+              84.8,
+              0.0
+            ],
+            [
+              237.0,
+              171.2,
+              14.9
+            ]
+          ],
+          "size_mm": [
+            218.0,
+            86.4,
+            14.9
+          ],
+          "margin_mm": 19.0,
+          "vertices": 596,
+          "triangles": 1192,
+          "volume_mm3": 82395.019,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.0011140447499982968,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 12350,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 75,
+            "first_midsection_area_mm2": 16808.318,
+            "bridge_flags": 1,
+            "first_bridge_flags": [
+              {
+                "z_mm": 0.7,
+                "reach_mm_capped_12": 6.0,
+                "area_beyond_4mm_mm2": 160.0,
+                "bounds_mm": [
+                  11.0,
+                  41.2,
+                  51.0,
+                  45.2
+                ]
+              }
+            ],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": [
+            "review large bridge/cantilever"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "W_Caddy.3mf",
+      "ok": true,
+      "errors": [],
+      "review": [],
+      "parts": 3,
+      "min_bed_margin_mm": 15.0,
+      "max_z_mm": 34.0,
+      "min_plan_gap_mm": 9.2,
+      "closest_pairs": [
+        {
+          "a": "1 W_Caddy",
+          "b": "2 Key",
+          "plan_gap_mm": 9.2
+        },
+        {
+          "a": "1 W_Caddy",
+          "b": "3 Key",
+          "plan_gap_mm": 9.2
+        },
+        {
+          "a": "2 Key",
+          "b": "3 Key",
+          "plan_gap_mm": 11.0
+        }
+      ],
+      "objects": [
+        {
+          "name": "1 W_Caddy",
+          "bounds_mm": [
+            [
+              18.3,
+              15.0,
+              0.0
+            ],
+            [
+              237.7,
+              211.0,
+              34.0
+            ]
+          ],
+          "size_mm": [
+            219.4,
+            196.0,
+            34.0
+          ],
+          "margin_mm": 15.0,
+          "vertices": 1146,
+          "triangles": 2288,
+          "volume_mm3": 349198.0739,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.005935081249999632,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 36078,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 170,
+            "first_midsection_area_mm2": 41746.604,
+            "bridge_flags": 0,
+            "first_bridge_flags": [],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": []
+        },
+        {
+          "name": "2 Key",
+          "bounds_mm": [
+            [
+              103.5,
+              220.2,
+              0.0
+            ],
+            [
+              112.5,
+              235.8,
+              20.5
+            ]
+          ],
+          "size_mm": [
+            9.0,
+            15.6,
+            20.5
+          ],
+          "margin_mm": 20.2,
+          "vertices": 154,
+          "triangles": 304,
+          "volume_mm3": 1405.3957,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.008077455999998165,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 2793,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 103,
+            "first_midsection_area_mm2": 120.678,
+            "bridge_flags": 0,
+            "first_bridge_flags": [],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": []
+        },
+        {
+          "name": "3 Key",
+          "bounds_mm": [
+            [
+              123.5,
+              220.2,
+              0.0
+            ],
+            [
+              132.5,
+              235.8,
+              20.5
+            ]
+          ],
+          "size_mm": [
+            9.0,
+            15.6,
+            20.5
+          ],
+          "margin_mm": 20.2,
+          "vertices": 154,
+          "triangles": 304,
+          "volume_mm3": 1405.3957,
+          "watertight": true,
+          "consistent_winding": true,
+          "components": 1,
+          "min_triangle_area_mm2": 0.008077455999998165,
+          "duplicate_faces": 0,
+          "degenerate_faces": 0,
+          "manifold_status": "NoError",
+          "sat": {
+            "tested_pairs": 2793,
+            "suspect_count": 0,
+            "first_pairs": []
+          },
+          "supports": {
+            "layers": 103,
+            "first_midsection_area_mm2": 120.678,
+            "bridge_flags": 0,
+            "first_bridge_flags": [],
+            "islands": 0,
+            "first_islands": []
+          },
+          "errors": [],
+          "review": []
+        }
+      ]
+    }
+  ]
+}

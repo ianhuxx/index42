@@ -1,0 +1,307 @@
+{
+  "W44_OpenA": {
+    "delta_grams": 0.0,
+    "delta_seconds": 1,
+    "grams": 204.35,
+    "seconds": 26385,
+    "parts": {
+      "W44_Frame": 1,
+      "Key": 2
+    },
+    "layers": 233,
+    "triangles": 4852,
+    "support_s": 0,
+    "matching_motion": false,
+    "sha256": "610be04fc544f5230a24eb5696ff7e2870bdaa27e9cebe7a3576e18695aa7b77"
+  },
+  "W44_Scoop": {
+    "delta_grams": 0.0,
+    "delta_seconds": 0,
+    "grams": 168.08,
+    "seconds": 20585,
+    "parts": {
+      "W44_Bin": 1,
+      "W44_Scoop": 1
+    },
+    "layers": 191,
+    "triangles": 1876,
+    "support_s": 0,
+    "matching_motion": true,
+    "sha256": "0d187a7199d2d20e6333886f3931df639fc73d1f40ccd289d029c67b3b4528be"
+  },
+  "W44_OnlyScoop": {
+    "delta_grams": 0.0,
+    "delta_seconds": 0,
+    "grams": 27.63,
+    "seconds": 4245,
+    "parts": {
+      "W44_Scoop": 1
+    },
+    "layers": 74,
+    "triangles": 1324,
+    "support_s": 0,
+    "matching_motion": true,
+    "sha256": "85aadb8bfcaa6362ce70a79afba200e39f638328d8d077480116257de0ebc6cf"
+  },
+  "W44_Slot": {
+    "delta_grams": 0.0,
+    "delta_seconds": 0,
+    "grams": 167.88,
+    "seconds": 20634,
+    "parts": {
+      "W44_Bin": 1,
+      "W44_Slot": 1
+    },
+    "layers": 191,
+    "triangles": 1744,
+    "support_s": 0,
+    "matching_motion": true,
+    "sha256": "16b8568dc446bb0c92d9c672efc068c02d6d048e622a3708a5275c1924bc4368"
+  },
+  "W44_OnlySlot": {
+    "delta_grams": 0.0,
+    "delta_seconds": 0,
+    "grams": 27.43,
+    "seconds": 4295,
+    "parts": {
+      "W44_Slot": 1
+    },
+    "layers": 74,
+    "triangles": 1192,
+    "support_s": 0,
+    "matching_motion": true,
+    "sha256": "e45ff3b1e8c10007c21a21d6dc3c602d84b9c531342d243148fe3f662feed7a1"
+  },
+  "S44_OpenA": {
+    "delta_grams": 0.0,
+    "delta_seconds": 0,
+    "grams": 216.95,
+    "seconds": 27765,
+    "parts": {
+      "S44_Frame": 1,
+      "S44_Bin": 1,
+      "Key": 2
+    },
+    "layers": 233,
+    "triangles": 4546,
+    "support_s": 0,
+    "matching_motion": true,
+    "sha256": "269a43dab853de5a4dfe8822408ee1202adf22d2b7d70acca8da5f5d0c43bdc7"
+  },
+  "S44_Scoop": {
+    "delta_grams": 0.0,
+    "delta_seconds": -1,
+    "grams": 16.48,
+    "seconds": 2849,
+    "parts": {
+      "S44_Scoop": 1
+    },
+    "layers": 74,
+    "triangles": 1324,
+    "support_s": 0,
+    "matching_motion": false,
+    "sha256": "5c3fff56e720292bdcf79e9d2d4dc12ff1c9d436bf2e65f5d38adab92edcc2a4"
+  },
+  "S44_Slot": {
+    "delta_grams": 0.0,
+    "delta_seconds": 0,
+    "grams": 16.55,
+    "seconds": 2913,
+    "parts": {
+      "S44_Slot": 1
+    },
+    "layers": 74,
+    "triangles": 1192,
+    "support_s": 0,
+    "matching_motion": true,
+    "sha256": "e27e87bf3548451f8ed6cd9ffe70038f6965bf2fdd4d3b4b0944c3b7be2c423d"
+  },
+  "W64_OpenA": {
+    "delta_grams": 0.0,
+    "delta_seconds": 0,
+    "grams": 251.21,
+    "seconds": 32319,
+    "parts": {
+      "W64_Frame": 1,
+      "Key": 2
+    },
+    "layers": 333,
+    "triangles": 4852,
+    "support_s": 0,
+    "matching_motion": false,
+    "sha256": "85d2eae624b3cab6f83f7e5891dc9816f33b254616a3a3a74ac36d6db5504dee"
+  },
+  "W64_OpenB": {
+    "delta_grams": 0.0,
+    "delta_seconds": 0,
+    "grams": 177.44,
+    "seconds": 21425,
+    "parts": {
+      "W64_Bin": 1
+    },
+    "layers": 291,
+    "triangles": 552,
+    "support_s": 0,
+    "matching_motion": true,
+    "sha256": "2f62ca3ca3ae276ad8fe08ff0bab4ee2739b88c7fc96756e08bc83a0de970ef6"
+  },
+  "W64_Scoop": {
+    "delta_grams": 0.0,
+    "delta_seconds": 0,
+    "grams": 41.02,
+    "seconds": 5764,
+    "parts": {
+      "W64_Scoop": 1
+    },
+    "layers": 74,
+    "triangles": 1324,
+    "support_s": 0,
+    "matching_motion": true,
+    "sha256": "9ae6847af9fd545c126a0226c5cdce3188cdfa5e913b530f226cad2ea861f8ae"
+  },
+  "W64_Slot": {
+    "delta_grams": 0.0,
+    "delta_seconds": 0,
+    "grams": 40.83,
+    "seconds": 5802,
+    "parts": {
+      "W64_Slot": 1
+    },
+    "layers": 74,
+    "triangles": 1192,
+    "support_s": 0,
+    "matching_motion": true,
+    "sha256": "716147db1da2e2510198f188e166074335aa2a51440601f007715caccbdcb35f"
+  },
+  "S64_OpenA": {
+    "delta_grams": 0.0,
+    "delta_seconds": 0,
+    "grams": 282.0,
+    "seconds": 35774,
+    "parts": {
+      "S64_Frame": 1,
+      "S64_Bin": 1,
+      "Key": 2
+    },
+    "layers": 333,
+    "triangles": 4544,
+    "support_s": 0,
+    "matching_motion": false,
+    "sha256": "d21667b2e5d6adbb60e20d3866387674e4ad89a67cfd9d02deba1b493c402131"
+  },
+  "S64_Scoop": {
+    "delta_grams": 0.0,
+    "delta_seconds": 0,
+    "grams": 24.5,
+    "seconds": 3787,
+    "parts": {
+      "S64_Scoop": 1
+    },
+    "layers": 74,
+    "triangles": 1324,
+    "support_s": 0,
+    "matching_motion": true,
+    "sha256": "21083f9430a87592a407bc09e5814bb1cfc92f82765524f49e6e786b30580072"
+  },
+  "S64_Slot": {
+    "delta_grams": 0.0,
+    "delta_seconds": 0,
+    "grams": 24.57,
+    "seconds": 3846,
+    "parts": {
+      "S64_Slot": 1
+    },
+    "layers": 74,
+    "triangles": 1192,
+    "support_s": 0,
+    "matching_motion": true,
+    "sha256": "94695c4218e99135f02689f3fecbbcfb94346cbffc236c308612bf63e6936749"
+  },
+  "W88_OpenA": {
+    "delta_grams": 0.0,
+    "delta_seconds": 0,
+    "grams": 307.51,
+    "seconds": 39223,
+    "parts": {
+      "W88_Frame": 1,
+      "Key": 2
+    },
+    "layers": 453,
+    "triangles": 4852,
+    "support_s": 0,
+    "matching_motion": true,
+    "sha256": "608795749375d5abbebde5f745f9502de45faf389a4e406acf203ba4975f92e2"
+  },
+  "W88_OpenB": {
+    "delta_grams": 0.0,
+    "delta_seconds": 0,
+    "grams": 221.74,
+    "seconds": 26762,
+    "parts": {
+      "W88_Bin": 1
+    },
+    "layers": 411,
+    "triangles": 552,
+    "support_s": 0,
+    "matching_motion": true,
+    "sha256": "c82614f4618dcd4f6e9526805c9cbeea869a7cef7a00a94ac1903ccbb0e588ef"
+  },
+  "W88_Scoop": {
+    "delta_grams": 0.0,
+    "delta_seconds": 0,
+    "grams": 56.95,
+    "seconds": 7632,
+    "parts": {
+      "W88_Scoop": 1
+    },
+    "layers": 74,
+    "triangles": 1324,
+    "support_s": 0,
+    "matching_motion": true,
+    "sha256": "1c93774f2103416df526d3282ec9ecc994705c1bc72b0bbf315f5ca5931bacc5"
+  },
+  "W88_Slot": {
+    "delta_grams": 0.0,
+    "delta_seconds": 0,
+    "grams": 56.73,
+    "seconds": 7683,
+    "parts": {
+      "W88_Slot": 1
+    },
+    "layers": 74,
+    "triangles": 1192,
+    "support_s": 0,
+    "matching_motion": true,
+    "sha256": "d8fc6aa3093350b5903cee930b15ffb01e74b214b403ab7867dddaedfaeedaea"
+  },
+  "W_Caddy": {
+    "delta_grams": 0.0,
+    "delta_seconds": 0,
+    "grams": 208.4,
+    "seconds": 26292,
+    "parts": {
+      "W_Caddy": 1,
+      "Key": 2
+    },
+    "layers": 170,
+    "triangles": 2896,
+    "support_s": 0,
+    "matching_motion": true,
+    "sha256": "a11980dc712cb7df151ad0468ad248097e00889627c3c2053ad9b023000fd0c7"
+  },
+  "S_Caddy": {
+    "delta_grams": 0.0,
+    "delta_seconds": 0,
+    "grams": 128.15,
+    "seconds": 16794,
+    "parts": {
+      "S_Caddy": 1,
+      "Key": 2
+    },
+    "layers": 170,
+    "triangles": 2256,
+    "support_s": 0,
+    "matching_motion": true,
+    "sha256": "645384c3b095e30cc9636110f9c4525e98cbf42922a0ec28aa734167a73e19b0"
+  }
+}

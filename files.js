@@ -55,14 +55,14 @@
     return {files:[...files.values()],grams,seconds,plates,unpriced};
   }
   const load=o=>typeof o.source==='function'?o.source():get(o.source);
-  async function bundle(sum,format,description,layout){
+  async function bundle(sum,format,description,layout,supplements={}){
     const out={},selected=sum.files.filter(o=>!format||o.name.startsWith(format+'/'));
     if(!selected.length)throw Error('No files selected');
     for(const o of selected)out[o.name]=await load(o);
     out['PRINT-LIST.csv']='\uFEFFFile,Quantity\r\n'+selected.map(o=>o.name+','+o.qty).join('\r\n')+'\r\n';
     out['START.txt']=description;
     if(layout)out['INDEX42-layout.json']=layout;
-    return IXZip(out);
+    return IXZip({...out,...supplements});
   }
   globalThis.IXFiles={get,load,bundle,save,summarize};
 })();

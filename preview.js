@@ -32,14 +32,15 @@
   }
 
   function scene(state) {
-    const triangles=[];
+    const triangles=[],labels=[],fast=!!state.fast;
     let group=1, z=0;
     function tri(a,b,c,col) {
       const normal=unit(cross(sub(b,a),sub(c,a)));
       triangles.push({a,b,c,col,normal,group});
     }
-    function bridge(A,B,col){
+    function bridge(A,B,col,skip=-1){
       for (let i=0;i<A.length;i++) {
+        if(i===skip)continue;
         const j=(i+1)%A.length;
         tri(A[i],A[j],B[i],col);
         tri(A[j],B[j],B[i],col);
@@ -49,6 +50,7 @@
       for (let i=1;i<P.length-1;i++) tri(P[0],P[i],P[i+1],col);
     }
     function solid(x,y,w,h,lo,hi,r,col,bevel=.4,axes=xyz,n=7) {
+      if(fast){n=Math.min(n,2);bevel=0;}
       const d=Math.sign(hi-lo);
       const b = Math.min(bevel, Math.abs(hi-lo)*.42, Math.min(w,h)*.25, r*.85);
       const at = (z,m=0) => ring(x,y,w-2*m,h-2*m,r-m,z,axes,n);
@@ -60,15 +62,27 @@
       if(b) bridge(sideB,top,col);
       cap(top,col);
     }
-    function tub(x,y,w,h,lo,hi,r,col,wall=2,base=2,inner=col,lip=col) {
-      const n=r>3?8:2, b=Math.min(.6,wall*.3);
+    function tub(x,y,w,h,lo,hi,r,col,wall=2,base=2,inner=col,lip=col,opening=0,bowl=false) {
+      const n=fast?1:r>3?8:2, b=fast?0:Math.min(.6,wall*.3);
       const at=(depth,m,rad) => ring(x,y,w-2*m,h-2*m,rad,depth,xyz,n);
       const bottom=at(lo,b,r-b);
       const low=at(lo+b,0,r), high=at(hi-b,0,r), top=at(hi,b,r-b);
-      const ir=Math.max(r-wall,1), a=at(hi,wall-b,ir+b), u=at(hi-b,wall,ir), v=at(lo+base,wall,ir);
-      cap(bottom,col); bridge(bottom,low,col); bridge(low,high,col);
-      bridge(high,top,lip); bridge(top,a,lip); bridge(a,u,lip);
-      bridge(u,v,scale(inner,.91)); cap(v,inner);
+      // The tray and chest use unequal front and rear lip depths.
+      const ir=bowl?6.4:Math.max(r-wall,1);
+      const inside=(height,round=0)=>bowl
+        ?ring(x,y-.6,w-2*wall+round*2,181.4+round*2,ir+round,height,xyz,n)
+        :at(height,wall-round,ir+round);
+      const a=inside(hi,b),u=inside(hi-b),v=inside(lo+base);
+      const skip=opening?3*(n+1)-1:-1;
+      cap(bottom,col);
+      if(b)bridge(bottom,low,col,skip);
+      bridge(low,high,col,skip);
+      if(b)bridge(high,top,lip,skip);
+      bridge(top,a,lip,skip);
+      if(b)bridge(a,u,lip,skip);
+      bridge(u,v,scale(inner,.91),skip);
+      cap(v,inner);
+      if(opening)cutPanel(x,y-h/2,w-2*r+.03,lo,hi,col,opening,14,false,bowl?6.7:wall,0);
     }
     // Rectangles in the editor are measured from the back left.
     function inserts(rects,pitch,mid,depth,base,height,tone,drawer) {
@@ -94,91 +108,190 @@
         tub(x0+(x+w/2)*sx,y0-(y+h/2)*sy,pw,ph,base,base+height,1.22,tone,.84,1.5);
       }
     }
-    function drawerFace(x,y,p,h,z,tone,open,selected) {
-      const center = z + (p===110 ? Math.min(29,h*.5) : h*.5);
-      const slot=x-(p===110?36.4:78), length=p===110?25:46;
-      solid(x,z+h/2,p-2,h-1.6,y+4,y,5.75,tone,.65,xzy,10);
-      solid(slot,center,length,7.6,y,y-.18,3.8,scale(tone,.64),0,xzy);
-      solid(slot,center-.2,length-.85,6.8,y-.19,y-.4,3.4,[248,247,241],0,xzy);
-      // Paper identifier on the physical label recess.
-      const glyphs={S:0x79cf,W:0x5b7d,4:0x5bc9,6:0x79ef,8:0x7bef};
-      const text=String(p===110?'S':'W')+h;
-      for(let i=0;i<text.length;i++) {
-        const mask=glyphs[text[i]];
-        for(let j=0;j<15;j++) if(mask & (1<<(14-j))) {
-          const tx=slot + (i-1)*4.3 + (j%3-1)*.84, tz=center+(2-Math.floor(j/3))*.83;
-          const A=[tx-.44,y-.5,tz-.44], B=[tx+.44,y-.5,tz-.44], C=[tx+.44,y-.5,tz+.44], D=[tx-.44,y-.5,tz+.44];
-          tri(A,B,C,dark);tri(A,C,D,dark);
+    // Fill a panel with a real opening, including its visible return surfaces.
+    // Each interval carries a lower and an upper profile in local X,Z.
+    function cutPanel(x,y,span,z0,z1,tone,cutWidth,cutHeight,slot=false,thickness=4,r=5.75){
+      const middle=(z0+z1)/2, half=cutWidth/2, n=fast?3:10;
+      const end=span/2;
+      const pt=(u,z,b)=>[x+u,y+b,z];
+      const quad=(a,b,c,d,col)=>{tri(a,b,c,col);tri(a,c,d,col);};
+      function band(points) {
+        const front=0,back=thickness;
+        let prev;
+        for(const [u,lo,hi] of points){
+          const a=pt(u,lo,front), b=pt(u,hi,front),c=pt(u,hi,back),d=pt(u,lo,back);
+          if(prev){
+            const [A,B,C,D]=prev;
+            quad(A,a,b,B,tone);quad(C,c,d,D,tone);
+            quad(B,b,c,C,tone);quad(D,d,a,A,scale(tone,.91));
+          }
+          prev=[a,b,c,d];
         }
       }
-      solid(x,center,36.5,36.5,y,y-.15,18.25,scale(tone,.62),0,xzy,16);
-      solid(x,center,34.6,34.6,y-.16,y-.24,17.3,tone,0,xzy,16);
+      const endcap=[];
+      for(let i=0;i<=n;i++){
+        const a=i*PI/(2*n),u=-end+r-r*Math.cos(a),dz=r-r*Math.sin(a);
+        endcap.push([u,z0+dz,z1-dz]);
+      }
+      endcap.push([-half,z0,z1]);
+      const mirror=points=>points.slice().reverse().map(([u,a,b])=>[-u,a,b]);
+      band(endcap);band(mirror(endcap));
+      for(const sign of [-1,1]){
+        const q=sign*end;
+        quad(pt(q,z0+r,0),pt(q,z1-r,0),pt(q,z1-r,thickness),pt(q,z0+r,thickness),tone);
+      }
+      const left=[];
+      if(slot){
+        const r=cutHeight/2;
+        for(let i=0;i<=n;i++){
+          const a=i*PI/(2*n);
+          left.push([-half+r-r*Math.cos(a),z0,middle-r*Math.sin(a)]);
+        }
+        const bottom=left.concat(mirror(left));
+        band(bottom);
+        band(bottom.map(([u,lo,hi])=>[u,2*middle-hi,z1]));
+      }else{
+        const lip=3.4, r=Math.min(half-lip-2,(cutHeight-lip)*.85);
+        for(let i=0;i<=n;i++){
+          const a=i*PI/(2*n);
+          left.push([-half+lip*Math.sin(a),z0,z1-lip+lip*Math.cos(a)]);
+        }
+        for(let i=0;i<=n;i++){
+          const a=i*PI/(2*n);
+          left.push([-half+lip+r-r*Math.cos(a),z0,z1-cutHeight+r-r*Math.sin(a)]);
+        }
+        band(left.concat(mirror(left)));
+      }
+    }
+    function paper(x,y,z,width,height,text,tone,rounded=true){
+      if(fast)return;
+      const radius=rounded?height/2:1.5;
+      solid(x,z,width,height,y,y-.18,radius,scale(tone,.64),0,xzy,5);
+      solid(x,z,width-.85,height-.8,y-.19,y-.4,radius-.4,[248,247,241],0,xzy,5);
+      const str=Array.from(String(text||'').trim()).slice(0,32).join('');
+      if(str)labels.push({group,x,y:y-.42,z,width:width-3,height:height-1.4,text:str});
+    }
+    function drawerFace(x,y,p,h,z,tone,open,selected,style,label) {
+      const narrow=p===110, gripFace=style==='slot'||style==='scoop';
+      const center=z+(!gripFace&&narrow?Math.min(29,h*.5):h*.5);
+      const slot=x-(narrow?36.4:78);
+      if(gripFace){
+        const horizontal=style==='slot';
+        const sw=horizontal?(narrow?36:60):(narrow?38:56);
+        // The drawer wall sits 16.6 mm behind the removable face.
+        solid(x,center+1.3,p-23,h-5.8,y+16.8,y+16.55,.5,scale(tone,.52),0,xzy,2);
+        cutPanel(x,y,p-2,z+.8,z+h-.8,tone,sw,horizontal?(narrow?18:20):19.2,horizontal);
+      }else solid(x,z+h/2,p-2,h-1.6,y+4,y,5.75,tone,.65,xzy,10);
+      paper(slot,y,center,gripFace?(narrow?26:48):(narrow?25:46),gripFace?12:7.6,label||((narrow?'S':'W')+h),tone,!gripFace);
+      if(gripFace)return;
+      if(!fast){
+        solid(x,center,36.5,36.5,y,y-.15,18.25,scale(tone,.62),0,xzy,16);
+        solid(x,center,34.6,34.6,y-.16,y-.24,17.3,tone,0,xzy,16);
+        solid(x+22,center,3.75,1.44,y,y-.18,.72,scale(tone,.58),0,xzy);
+        solid(x,center-19.5,1.8,1.8,y,y-.18,.9,scale(tone,.58),0,xzy);
+      }
       solid(x,center,33.3,33.3,y-.35,y-4.2,16.65,dark,.78,xzy,20);
-      solid(x+22,center,3.75,1.44,y,y-.18,.72,scale(tone,.58),0,xzy);
-      solid(x,center-19.5,1.8,1.8,y,y-.18,.9,scale(tone,.58),0,xzy);
-      const grip = selected? parse(state.accent,orange) : cream;
+      const grip=selected?parse(state.accent,orange):cream;
       solid(x,center,open?31:4,open?4:31,y-4.3,y-12.8,1.1,grip,.53,xzy);
       solid(x,center,10.6,10.6,y-4,y-14.5,1.1,[47,48,49],.65,xzy);
     }
+    const picks=[null];
+    const feet=!!state.feet, floorZ=feet?2.4:0;
+    const seams=[],positions=[],tops=[],mate=[];
     function one(row,i,mid,p,h,right,roof=false) {
-      const exposed=roof||state.explode||(!state.tray&&i===state.rows.length-1);
-      const selected = state.selected===i && (p===220 || state.slim || !!row.side===right);
-      group=(i+1)*2+Number(right);
-      const c=parse(row.color,parse(state.color,cream)), isBox=row.id.includes('Chest');
-      const rects=right ? row.rectsR : row.rects;
-      const shell = isBox?c:graphite;
-      if (isBox||roof) {
-        tub(mid,98,p-.6,196,z,z+h,6.4,c,8,3.8);
-        if (isBox) {
-          solid(mid,z+h*.5,p===110?37:48,7.6,0,-.25,3.8,scale(c,.75),.1,xzy);
-          solid(mid,z+h*.5,p===110?36:47,6.8,-.26,-.35,3.4,cream,0,xzy);
-        }
-        if(exposed) inserts(rects,p,mid,97.4,z+3.8,Math.min((right?row.insertHeightR:row.insertHeight)||h-5,h-4.6),mix(c,cream,.3),false);
-      } else {
-        // The frame is open at the front. Side walls stay fixed as the bin moves.
+      const exposed=roof||state.explode||(!col.tray&&i===col.rows.length-1);
+      const selected=col.selected===i&&(p===220||col.slim||!!row.side===right);
+      group=picks.push([i,Number(right),bank])-1;
+      const c=parse(row.color,parse(col.color,parse(state.color,cream)));
+      const isBox=row.id.includes('Chest'),caddy=row.id.includes('Caddy');
+      const rects=right?row.rectsR:row.rects;
+      const label=right?row.labelR:row.label;
+      const style=String((right?row.styleR:row.style)||'dial').toLowerCase();
+      const shell=isBox||caddy?c:graphite;
+      if(isBox||roof||caddy){
+        tub(mid,98,p-.6,196,z,z+h,6.4,c,9.2,3.8,c,c,caddy?(p===220?90:54):0,true);
+        if(caddy)paper(mid,0,z+10.8,p===110?26:48,12,label||'',c,false);
+        else if(isBox||label)paper(mid,0,z+h*.5,p===110?37:48,7.6,label||'',c);
+        if(exposed)inserts(rects,p,mid,97.4,z+3.8,Math.min((right?row.insertHeightR:row.insertHeight)||h-5,h-4.6),mix(c,cream,.3),false);
+      }else{
         solid(mid,100.7,p-.6,190.6,z,z+3.6,5.8,shell,.5);
         solid(mid,192,p-1.2,8,z+1,z+h,3.9,shell,.5);
-        for (const side of [-1,1]){
-          solid(mid+side*(p/2-4.9),100.7,9.2,190.6,z,z+h,4.55,shell,.67);
-        }
-        const open = !!row.open && (p===220||state.slim||!!row.side===right);
-        const y = open ? -Math.min(170,Number(row.travel)||116) : 0;
-        if(open||exposed) {
-          const bin = mix(c,cream,.13);
+        for(const side of [-1,1])solid(mid+side*(p/2-4.9),100.7,9.2,190.6,z,z+h,4.55,shell,.67);
+        const open=!!row.open&&(p===220||col.slim||!!row.side===right);
+        const y=open?-Math.min(170,Number(row.travel)||116):0;
+        if(open||exposed){
+          const bin=mix(c,cream,.13);
           tub(mid,y+104.2,p-20.4,175.2,z+4.2,z+h-1.6,5.2,bin);
-          const ih = (right?row.insertHeightR:row.insertHeight) || (h===44?30:h===64?50:74);
+          const ih=(right?row.insertHeightR:row.insertHeight)||(h===44?30:h===64?50:74);
           inserts(rects,p,mid,y+104.2,z+6.2,Math.min(h-8,ih),mix(bin,cream,.28),true);
-          for(const sign of [-1,1]){
-            solid(mid+sign*(p===110?37.2:81),y+10,14.6,13.5,z+4.6,z+h-2,1.15,c);
-          }
-          solid(mid,y+10,19,10,z+7,z+h/2+8,4,graphite);
+          for(const sign of [-1,1])solid(mid+sign*(p===110?37.2:81),y+10,14.6,13.5,z+4.6,z+h-2,1.15,c);
+          if(style==='dial')solid(mid,y+10,19,10,z+7,z+h/2+8,4,graphite);
         }
-        drawerFace(mid,y,p,h,z,c,open,selected);
+        drawerFace(mid,y,p,h,z,c,open,selected,style,label);
       }
-      for (const sign of [-1,1]) {
-        const side = mid+sign*(p/2-.3);
-        if(!roof) {
-          solid(95,z+h*.5,131,h-16,side,side+sign*.28,5,scale(shell,.75),0,yzx);
-          solid(95.4,z+h*.5-.3,129,h-18,side+sign*.29,side+sign*.45,4.5,scale(shell,.948),0,yzx);
-          if (state.explode || (i===state.rows.length-1 && !state.tray)) {
-            for (const y of [38,145]) solid(mid+sign*(p/2-5.3),y,4.4,14,z+h,z+h+2.55,1.45,shell,.55);
+      for(const sign of [-1,1]){
+        const edge=mid+sign*p/2,side=edge-sign*.3,post=edge-sign*5.3;
+        if(!roof&&!caddy){
+          if(!fast){
+            solid(95,z+h*.5,131,h-16,side,side+sign*.28,5,scale(shell,.75),0,yzx);
+            solid(95.4,z+h*.5-.3,129,h-18,side+sign*.29,side+sign*.45,4.5,scale(shell,.948),0,yzx);
           }
+          if(exposed)for(const y of [38,145])solid(post,y,4.4,14,z+h,z+h+2.55,1.45,shell,.55);
+          if(i===col.rows.length-1&&!col.tray)tops.push({edge,sign,z:z+h,group});
         }
-        if(i && !state.explode && Math.abs(side) > 10) solid(mid+sign*(p/2-5.3),z,9,15.6,196,198.8,2.2,dark,.45,xzy);
+        if(!i&&feet)positions.push({edge,sign,group});
+        if(i&&!state.explode&&mate.includes(edge))seams.push({edge,sign,z,group});
       }
     }
-    const width = state.slim ? 110:220;
-    for(let i=0;i<state.rows.length;i++){
-      const row=state.rows[i],h=row.id.includes('Chest')?64:parseInt(row.id.slice(1),10);
-      if (!Number.isFinite(h)) continue;
-      if (!state.slim && row.id[0]==='S'){
-        one(row,i,-55,110,h,false);
-        one(row,i,55,110,h,true);
-      } else one(row,i,0,width,h,false);
-      z+=h+(state.explode?37:0);
+    const columns=Array.isArray(state.columns)&&state.columns.length?state.columns:
+      Array.from({length:cut(Number(state.banks)||1,1,3)},()=>state);
+    const width=columns.reduce((s,c)=>s+(c.slim?110:220),0);
+    let start=-width*.5,bank=0,col;
+    for(col of columns){
+      const w=col.slim?110:220,mid=start+w/2;
+      z=floorZ;mate.length=0;
+      for(let i=0;i<col.rows.length;i++){
+        const row=col.rows[i],h=row.id.includes('Chest')?64:row.id.includes('Caddy')?34:parseInt(row.id.slice(1),10);
+        if(!Number.isFinite(h))continue;
+        const split=!col.slim&&row.id[0]==='S';
+        if(split){one(row,i,mid-55,110,h,false);one(row,i,mid+55,110,h,true);}
+        else one(row,i,mid,w,h,false);
+        mate.length=0;mate.push(start,start+w);
+        if(split)mate.push(mid);
+        z+=h+(state.explode?37:0);
+      }
+      if(col.tray){
+        const id=col.trayId||col.tray.id||'Tray';
+        one({id,rects:col.trayRects,label:col.trayLabel,insertHeight:col.trayInsertHeight},col.rows.length,mid,w,id.includes('Caddy')?34:16,false,true);
+      }
+      start+=w;bank++;
     }
-    if (state.tray) one({id:'Tray',rects:state.trayRects},state.rows.length,0,width,16,false,true);
-    return triangles;
+    // A split S row creates a centre seam only where there are matching sockets.
+    const twin=(list,a)=>list.some(b=>b.edge===a.edge&&a.sign!==b.sign&&a.z===b.z);
+    const fitting=[67,69,70];
+    for(const s of seams){
+      group=s.group;
+      solid(s.edge-s.sign*5.3,s.z,9,15.6,196,198.8,2.2,dark,.45,xzy);
+      if(s.sign===1&&twin(seams,s))solid(s.edge,s.z,13,8,196.33,198.8,1.6,dark,.4,xzy);
+    }
+    for(const s of positions){
+      const pair=twin(positions,s);
+      if(pair&&s.sign<0)continue;
+      group=s.group;
+      for(const y of [38,145])solid(s.edge-(pair?0:s.sign*5.3),y,pair?20:9.2,23.6,0,2.4,2.2,fitting,.32);
+    }
+    if(state.topTies)for(const s of tops){
+      if(s.sign<0||!twin(tops,s))continue;
+      group=s.group;
+      for(const y of [38,145]){
+        solid(s.edge,y,18.4,20.4,s.z,s.z+3.2,2.3,fitting,.3);
+        for(const k of [-1,1]){
+          solid(s.edge+k*5.3,y,5.2,14.8,s.z+3.19,s.z+3.23,1.65,dark,0);
+          solid(s.edge+k*5.3,y,4.1,13.6,s.z+3.24,s.z+3.28,1.35,graphite,0);
+        }
+      }
+    }
+    return {triangles,labels,picks,width,hasFeet:feet};
   }
 
   // Parallel projection, used once for the eye and again for the area light.
@@ -231,16 +344,16 @@
     return depth;
   }
 
-  function paint(canvas,state) {
-    const faces=scene(state), context=canvas.getContext('2d');
+  function paint(canvas,state,model) {
+    const {triangles:faces,labels,picks,width}=model, context=canvas.getContext('2d');
     const w=canvas.width,h=canvas.height;
     const hit=new Int32Array(w*h);
-    if(!faces.length) {context.clearRect(0,0,w,h); return {faces,hit};}
+    if(!faces.length) {context.clearRect(0,0,w,h); return {faces,hit,picks};}
     const az=(26+(Number(state.angle)||0))*rad;
-    const elevation=cut(Number(state.elevation)||26,9,89.9)*rad;
+    const elevation=cut(Number(state.elevation)||26,7,89.9)*rad;
     const eye=projector(faces,basis(az,elevation),w,h,state.zoom||.90);
     const light=projector(faces,basis(az-53*rad,51*rad),Math.min(w,810),Math.min(h,810),.99);
-    const depth=raster(faces,eye,hit), shadow=raster(faces,light);
+    const depth=raster(faces,eye,hit),shadow=state.fast?null:raster(faces,light);
     const img=context.createImageData(w,h), data=img.data;
     const half=unit(add(light.axes[2],eye.axes[2]));
     for(const f of faces) {
@@ -255,15 +368,15 @@
     const a=mat[0],b=mat[1],c=mat[2];
     const samples=[],samplesShadow=[];
     const radius=Math.max(2,eye.k*16);
-    for(let i=0;i<9;i++){
+    for(let i=0;i<(state.fast?0:9);i++){
       const r=radius*(.056+i*.115),t=i*2.39996;
       const u=Math.round(r*Math.cos(t)), v=Math.round(r*Math.sin(t));
       samples.push({u,v,q:v*w+u,rr:u*u+v*v});
       const m=light.k*(.35+.27*i);
       samplesShadow.push({u:m*Math.cos(t),v:m*Math.sin(t)});
     }
-    const fw=state.slim?54.7:109.7, sin=Math.sin(az),cos=Math.cos(az), sinEl=Math.sin(elevation);
-    const floor=!state.rows.length||state.rows[0].id.includes('Chest')?0:5;
+    const fw=(width-.6)/2, sin=Math.sin(az),cos=Math.cos(az), sinEl=Math.sin(elevation);
+    const floor=state.rows?.[0]?.id.includes('Chest')?0:5;
     const maxAO=eye.k*37+1;
     let seed=94;
     for(let y=0,i=0;y<h;y++){
@@ -303,7 +416,7 @@
             if(distance>1.4+(.68+.245*s)/Math.max(.09,f.diffuse)*light.k) shade++;
           }
         }
-        const visible=1-shade/samplesShadow.length;
+        const visible=state.fast?.9:1-shade/samplesShadow.length;
         const contrast=Math.max(.56,1-.092*occlusion);
         const value=(f.base+.347*f.diffuse*visible)*contrast;
         seed=(Math.imul(seed,1664525)+1013904223)>>>0;
@@ -313,57 +426,155 @@
       }
     }
     context.putImageData(img,0,0);
-    return {faces,hit};
+    // Draw labels in their own XZ plane. Reject edge-on, back-facing and
+    // occluded labels so type never floats over an open drawer.
+    if(context.fillText && eye.axes[2][1]<-.15){
+      for(const tag of labels){
+        const {x,y,z,text,width,height,group}=tag;
+        if(height*eye.k*(-eye.axes[1][2])<4.5)continue;
+        const [px,py]=eye.project([x,y,z]);
+        let visible=true;
+        for(let i=-2;i<=2&&visible;i++)for(const v of [-.2,.2]){
+          const [u,b,t]=eye.project([x+i*width*.21,y,z+v*height]);
+          const k=Math.round(b)*w+Math.round(u);
+          if(u<0||u>=w||b<0||b>=h||faces[hit[k]-1]?.group!==group||depth[k]-t>2.5){
+            visible=false;break;
+          }
+        }
+        if(!visible)continue;
+        context.save();
+        const q=eye.k/12;
+        context.setTransform(q*eye.axes[0][0],q*eye.axes[1][0],0,-q*eye.axes[1][2],px,py);
+        context.textAlign='center';context.textBaseline='middle';
+        context.fillStyle='#252821';
+        context.font='650 '+(height*10.8)+'px Figtree, system-ui, sans-serif';
+        context.fillText(text,0,1,width*12);
+        context.restore();
+      }
+    }
+    return {faces,hit,picks};
   }
 
-  // The surrounding controls provide the keyboard equivalent to pointer selection.
-  // Keep all lookup state in a WeakMap so rerenders do not accumulate handlers.
-  // Set fast:true while dragging an angle slider, then redraw normally at rest.
-  globalThis.IXPreview = function(container,state,onSelect) {
+  // Gesture state belongs to the canvas, independent of application history.
+  // Only commit an angle once. No inertia or animated reset, including when
+  // reduced motion is requested. Other page elements retain normal scrolling.
+  globalThis.IXPreview=function(container,state,onSelect,onOrbit){
     let inst=instances.get(container);
-    if (!inst || inst.canvas.parentNode!==container) {
-      if(inst?.observer)inst.observer.disconnect();
+    if(!inst||inst.canvas.parentNode!==container){
+      if(inst)inst.dispose();
       const canvas=document.createElement('canvas');
-      canvas.style.cssText='display:block;width:100%;height:100%;max-width:100%;user-select:none';
+      canvas.style.cssText='display:block;width:100%;height:100%;max-width:100%;user-select:none;touch-action:none;cursor:grab';
       canvas.setAttribute('role','img');
       container.replaceChildren(canvas);
-      inst={canvas, state, onSelect};
+      inst={canvas,state,onSelect,onOrbit};
       instances.set(container,inst);
+      let down=null,frame=0,blockClick=false,clickGroup=0;
+      const stopFrame=()=>{
+        if(frame)globalThis.cancelAnimationFrame?.(frame);
+        frame=0;
+      };
+      inst.dispose=()=>{stopFrame();inst.observer?.disconnect();};
       const draw=(force=false)=>{
         const rect=container.getBoundingClientRect();
         const w=rect.width||container.clientWidth||560,h=rect.height||container.clientHeight||470;
-        const factor=inst.state.fast ? Math.min(1,Math.sqrt(135000/(w*h))) : Math.min(2,Math.sqrt(575000/(w*h)));
+        const s=down?.drag?{...inst.state,angle:down.angle,elevation:down.elevation,fast:true}:inst.state;
+        const fast=!!s.fast;
+        const factor=fast?Math.min(1,Math.sqrt(122000/(w*h))):Math.min(2,Math.sqrt(575000/(w*h)));
         const nw=Math.max(1,Math.round(w*factor)),nh=Math.max(1,Math.round(h*factor));
-        if(!force && inst.groups && canvas.width===nw && canvas.height===nh) return;
-        canvas.width=nw;canvas.height=nh;
-        const {faces,hit}=paint(canvas,inst.state);
-        for(let j=0;j<hit.length;j++) if(hit[j]) hit[j]=faces[hit[j]-1].group;
-        inst.groups=hit;
+        if(!force&&inst.groups&&canvas.width===nw&&canvas.height===nh)return;
+        if(canvas.width!==nw)canvas.width=nw;
+        if(canvas.height!==nh)canvas.height=nh;
+        // A lower-detail mesh is built once per gesture. Geometry is shared
+        // by successive views, while picking uses each new depth buffer.
+        const key=fast?'draft':'model';
+        const model=inst[key]||=scene(s);
+        const {faces,hit,picks}=paint(canvas,s,model);
+        for(let j=0;j<hit.length;j++)if(hit[j])hit[j]=faces[hit[j]-1].group;
+        inst.groups=hit;inst.picks=picks;
       };
       inst.draw=draw;
-      const pick=event=>{
+      const pick=e=>{
         const r=canvas.getBoundingClientRect();
-        const x=Math.floor(canvas.width*(event.clientX-r.left)/r.width);
-        const y=Math.floor(canvas.height*(event.clientY-r.top)/r.height);
+        const x=Math.floor(canvas.width*(e.clientX-r.left)/r.width);
+        const y=Math.floor(canvas.height*(e.clientY-r.top)/r.height);
+        if(x<0||x>=canvas.width||y<0||y>=canvas.height)return 0;
         return inst.groups?.[x+y*canvas.width]||0;
       };
-      canvas.addEventListener('pointermove',event=>{
-        canvas.style.cursor=inst.onSelect&&pick(event)?'pointer':'inherit';
+      const update=e=>{
+        const dx=e.clientX-down.x,dy=e.clientY-down.y;
+        if(!down.drag&&dx*dx+dy*dy<25)return;
+        if(!down.drag)canvas.style.cursor='grabbing';
+        down.drag=true;blockClick=true;
+        down.angle=(down.yaw-dx*down.scale)%360;
+        down.elevation=cut(down.pitch+dy*down.scale*.72,7,89.9);
+      };
+      canvas.addEventListener('pointerdown',e=>{
+        if(down||e.isPrimary===false||(e.button!=null&&e.button!==0))return;
+        const r=canvas.getBoundingClientRect();
+        clickGroup=pick(e);blockClick=false;
+        down={id:e.pointerId,x:e.clientX,y:e.clientY,yaw:Number(inst.state.angle)||0,
+          pitch:cut(Number(inst.state.elevation)||26,7,89.9),scale:cut(230/Math.max(1,r.width),.28,.72)};
+        try{canvas.setPointerCapture?.(e.pointerId);}catch{/* A synthetic pointer may not be active. */}
       });
-      canvas.addEventListener('click',event=>{
-        const group=pick(event);
-        if(group && inst.onSelect) inst.onSelect((group>>1)-1,group%2);
+      canvas.addEventListener('pointermove',e=>{
+        if(!down){
+          canvas.style.cursor=pick(e)&&inst.onSelect?'pointer':'grab';
+          return;
+        }
+        if(e.pointerId!==down.id)return;
+        update(e);
+        if(!down.drag||frame)return;
+        if(!globalThis.requestAnimationFrame){draw(true);return;}
+        frame=requestAnimationFrame(()=>{frame=0;if(down?.drag)draw(true);});
       });
-      if(globalThis.ResizeObserver) {
-        inst.observer=new ResizeObserver(()=>draw());
+      function release(e,cancel){
+        if(!down||e.pointerId!==down.id)return;
+        if(!cancel)update(e);
+        const gesture=down;
+        down=null;
+        stopFrame();
+        if(canvas.hasPointerCapture?.(e.pointerId))canvas.releasePointerCapture(e.pointerId);
+        canvas.style.cursor='grab';
+        if(cancel)blockClick=true;
+        if(!gesture.drag)return;
+        if(cancel){draw(true);return;}
+        const angle=Math.round(gesture.angle*100)/100,elevation=Math.round(gesture.elevation*100)/100;
+        inst.state={...inst.state,angle,elevation};
+        inst.previous=JSON.stringify(inst.state);
+        draw(true);
+        inst.onOrbit?.(angle,elevation);
+      }
+      canvas.addEventListener('pointerup',e=>release(e,false));
+      canvas.addEventListener('pointercancel',e=>release(e,true));
+      canvas.addEventListener('lostpointercapture',e=>release(e,true));
+      canvas.addEventListener('click',e=>{
+        if(blockClick){blockClick=false;clickGroup=0;return;}
+        const hit=inst.picks?.[clickGroup||pick(e)];clickGroup=0;
+        if(hit)inst.onSelect?.(...hit);
+      });
+      if(globalThis.ResizeObserver){
+        inst.observer=new ResizeObserver(()=>{
+          if(container.isConnected===false||canvas.parentNode!==container){
+            inst.dispose();instances.delete(container);
+          }else draw();
+        });
         inst.observer.observe(container);
       }
     }
-    inst.state=state;inst.onSelect=onSelect;
-    const names=state.rows.map(row=>row.id.replace('_',' '));
-    if(state.tray) names.push(state.slim?'S Tray':'W Tray');
-    inst.canvas.setAttribute('aria-label','INDEX 42 · '+names.join(' / '));
+    inst.state=state;inst.onSelect=onSelect;inst.onOrbit=onOrbit;
+    const columns=state.columns?.length?state.columns:[state];
+    const names=columns.map(col=>{
+      const items=col.rows.map(row=>[row.id.replace('_',' '),row.label,row.labelR].filter(Boolean).join(' '));
+      if(col.tray)items.push(col.trayId?.replace('_',' ')||(col.slim?'S Tray':'W Tray'));
+      return items.join(' / ');
+    });
+    inst.canvas.setAttribute('aria-label','INDEX 42 · '+names.join(' + '));
     const next=JSON.stringify(state);
+    const geometry=JSON.stringify({...state,angle:0,elevation:0,zoom:0,fast:false});
+    if(geometry!==inst.geometry){
+      inst.draft=inst.model=null;
+      inst.geometry=geometry;
+    }
     inst.draw(next!==inst.previous);
     inst.previous=next;
     return inst.canvas;

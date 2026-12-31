@@ -1,0 +1,334 @@
+{
+  "W44_Scoop": {
+    "label": {
+      "center_xz_mm": [
+        -78,
+        22.0
+      ],
+      "width_mm": 48,
+      "height_mm": 12,
+      "radius_mm": 1.5,
+      "depth_mm": 0.6,
+      "paper_mm": [
+        46,
+        10
+      ]
+    },
+    "dovetail": {
+      "samples": 23,
+      "maximum_interference_mm3": 0.0
+    },
+    "withdrawal": {
+      "samples": 196,
+      "maximum_interference_mm3": 2.1e-05
+    }
+  },
+  "W44_Slot": {
+    "label": {
+      "center_xz_mm": [
+        -78,
+        22.0
+      ],
+      "width_mm": 48,
+      "height_mm": 12,
+      "radius_mm": 1.5,
+      "depth_mm": 0.6,
+      "paper_mm": [
+        46,
+        10
+      ]
+    },
+    "dovetail": {
+      "samples": 23,
+      "maximum_interference_mm3": 0.0
+    },
+    "withdrawal": {
+      "samples": 196,
+      "maximum_interference_mm3": 2.1e-05
+    }
+  },
+  "S44_Scoop": {
+    "label": {
+      "center_xz_mm": [
+        -36.4,
+        22.0
+      ],
+      "width_mm": 26,
+      "height_mm": 12,
+      "radius_mm": 1.5,
+      "depth_mm": 0.6,
+      "paper_mm": [
+        24,
+        10
+      ]
+    },
+    "dovetail": {
+      "samples": 23,
+      "maximum_interference_mm3": 0.0
+    },
+    "withdrawal": {
+      "samples": 196,
+      "maximum_interference_mm3": 8.8e-06
+    }
+  },
+  "S44_Slot": {
+    "label": {
+      "center_xz_mm": [
+        -36.4,
+        22.0
+      ],
+      "width_mm": 26,
+      "height_mm": 12,
+      "radius_mm": 1.5,
+      "depth_mm": 0.6,
+      "paper_mm": [
+        24,
+        10
+      ]
+    },
+    "dovetail": {
+      "samples": 23,
+      "maximum_interference_mm3": 0.0
+    },
+    "withdrawal": {
+      "samples": 196,
+      "maximum_interference_mm3": 8.8e-06
+    }
+  },
+  "W64_Scoop": {
+    "label": {
+      "center_xz_mm": [
+        -78,
+        32.0
+      ],
+      "width_mm": 48,
+      "height_mm": 12,
+      "radius_mm": 1.5,
+      "depth_mm": 0.6,
+      "paper_mm": [
+        46,
+        10
+      ]
+    },
+    "dovetail": {
+      "samples": 33,
+      "maximum_interference_mm3": 0.0
+    },
+    "withdrawal": {
+      "samples": 196,
+      "maximum_interference_mm3": 3.23e-05
+    }
+  },
+  "W64_Slot": {
+    "label": {
+      "center_xz_mm": [
+        -78,
+        32.0
+      ],
+      "width_mm": 48,
+      "height_mm": 12,
+      "radius_mm": 1.5,
+      "depth_mm": 0.6,
+      "paper_mm": [
+        46,
+        10
+      ]
+    },
+    "dovetail": {
+      "samples": 33,
+      "maximum_interference_mm3": 0.0
+    },
+    "withdrawal": {
+      "samples": 196,
+      "maximum_interference_mm3": 3.23e-05
+    }
+  },
+  "S64_Scoop": {
+    "label": {
+      "center_xz_mm": [
+        -36.4,
+        32.0
+      ],
+      "width_mm": 26,
+      "height_mm": 12,
+      "radius_mm": 1.5,
+      "depth_mm": 0.6,
+      "paper_mm": [
+        24,
+        10
+      ]
+    },
+    "dovetail": {
+      "samples": 33,
+      "maximum_interference_mm3": 0.0
+    },
+    "withdrawal": {
+      "samples": 196,
+      "maximum_interference_mm3": 1.35e-05
+    }
+  },
+  "S64_Slot": {
+    "label": {
+      "center_xz_mm": [
+        -36.4,
+        32.0
+      ],
+      "width_mm": 26,
+      "height_mm": 12,
+      "radius_mm": 1.5,
+      "depth_mm": 0.6,
+      "paper_mm": [
+        24,
+        10
+      ]
+    },
+    "dovetail": {
+      "samples": 33,
+      "maximum_interference_mm3": 0.0
+    },
+    "withdrawal": {
+      "samples": 196,
+      "maximum_interference_mm3": 1.35e-05
+    }
+  },
+  "W88_Scoop": {
+    "label": {
+      "center_xz_mm": [
+        -78,
+        44.0
+      ],
+      "width_mm": 48,
+      "height_mm": 12,
+      "radius_mm": 1.5,
+      "depth_mm": 0.6,
+      "paper_mm": [
+        46,
+        10
+      ]
+    },
+    "dovetail": {
+      "samples": 45,
+      "maximum_interference_mm3": 0.0
+    },
+    "withdrawal": {
+      "samples": 196,
+      "maximum_interference_mm3": 4.58e-05
+    }
+  },
+  "W88_Slot": {
+    "label": {
+      "center_xz_mm": [
+        -78,
+        44.0
+      ],
+      "width_mm": 48,
+      "height_mm": 12,
+      "radius_mm": 1.5,
+      "depth_mm": 0.6,
+      "paper_mm": [
+        46,
+        10
+      ]
+    },
+    "dovetail": {
+      "samples": 45,
+      "maximum_interference_mm3": 0.0
+    },
+    "withdrawal": {
+      "samples": 196,
+      "maximum_interference_mm3": 4.58e-05
+    }
+  },
+  "W_Caddy": {
+    "label": {
+      "center_xz_mm": [
+        0,
+        10.8
+      ],
+      "width_mm": 48,
+      "height_mm": 12,
+      "radius_mm": 1.5,
+      "depth_mm": 0.6,
+      "paper_mm": [
+        46,
+        10
+      ]
+    },
+    "interface": {
+      "W44": {
+        "seating": {
+          "samples": 5,
+          "maximum_interference_mm3": 0.0
+        },
+        "insertion": {
+          "samples": 11,
+          "maximum_interference_mm3": 0.0
+        }
+      },
+      "W64": {
+        "seating": {
+          "samples": 5,
+          "maximum_interference_mm3": 0.0
+        },
+        "insertion": {
+          "samples": 11,
+          "maximum_interference_mm3": 0.0
+        }
+      },
+      "W88": {
+        "seating": {
+          "samples": 5,
+          "maximum_interference_mm3": 0.0
+        },
+        "insertion": {
+          "samples": 11,
+          "maximum_interference_mm3": 0.0
+        }
+      }
+    },
+    "floor_z_mm": 3.8,
+    "scoop_bottom_z_mm": 20,
+    "height_mm": 34
+  },
+  "S_Caddy": {
+    "label": {
+      "center_xz_mm": [
+        0,
+        10.8
+      ],
+      "width_mm": 26,
+      "height_mm": 12,
+      "radius_mm": 1.5,
+      "depth_mm": 0.6,
+      "paper_mm": [
+        24,
+        10
+      ]
+    },
+    "interface": {
+      "S44": {
+        "seating": {
+          "samples": 5,
+          "maximum_interference_mm3": 0.0
+        },
+        "insertion": {
+          "samples": 11,
+          "maximum_interference_mm3": 0.0
+        }
+      },
+      "S64": {
+        "seating": {
+          "samples": 5,
+          "maximum_interference_mm3": 0.0
+        },
+        "insertion": {
+          "samples": 11,
+          "maximum_interference_mm3": 0.0
+        }
+      }
+    },
+    "floor_z_mm": 3.8,
+    "scoop_bottom_z_mm": 20,
+    "height_mm": 34
+  }
+}
